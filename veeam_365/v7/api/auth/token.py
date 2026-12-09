@@ -1,14 +1,14 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.o_auth_token_response import OAuthTokenResponse
 from ...models.rest_exception_info import RESTExceptionInfo
 from ...models.token_data_body import TokenDataBody
 from ...models.token_json_body import TokenJsonBody
-from ...types import UNSET, Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
@@ -24,7 +24,6 @@ def _get_kwargs(
 
     if isinstance(body, TokenDataBody):
         _kwargs["data"] = body.to_dict()
-
         headers["Content-Type"] = "application/x-www-form-urlencoded"
     if isinstance(body, TokenJsonBody):
         _kwargs["json"] = body.to_dict()
@@ -36,7 +35,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> OAuthTokenResponse | RESTExceptionInfo:
     if response.status_code == 200:
         response_200 = OAuthTokenResponse.from_dict(response.json())
@@ -49,7 +48,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[OAuthTokenResponse | RESTExceptionInfo]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -74,7 +73,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[OAuthTokenResponse | RESTExceptionInfo]
@@ -106,7 +105,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         OAuthTokenResponse | RESTExceptionInfo
@@ -133,7 +132,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[OAuthTokenResponse | RESTExceptionInfo]
@@ -163,7 +162,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         OAuthTokenResponse | RESTExceptionInfo

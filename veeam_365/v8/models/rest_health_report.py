@@ -50,7 +50,7 @@ class RESTHealthReport:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_health_report_entries import RESTHealthReportEntries
+        from ..models.rest_health_report_entries import RESTHealthReportEntries  # noqa: PLC0415
 
         d = dict(src_dict)
         _status = d.pop("status", UNSET)

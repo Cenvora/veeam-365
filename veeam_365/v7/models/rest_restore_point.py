@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -141,7 +140,7 @@ class RESTRestorePoint:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_restore_point_links import RESTRestorePointLinks
+        from ..models.rest_restore_point_links import RESTRestorePointLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         id = d.pop("id", UNSET)
@@ -160,7 +159,7 @@ class RESTRestorePoint:
         if isinstance(_backup_time, Unset):
             backup_time = UNSET
         else:
-            backup_time = isoparse(_backup_time)
+            backup_time = datetime.datetime.fromisoformat(_backup_time)
 
         _job_id = d.pop("jobId", UNSET)
         job_id: UUID | Unset

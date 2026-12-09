@@ -67,8 +67,8 @@ class RESTContactGroupItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_contact_group_item_actions import RESTContactGroupItemActions
-        from ..models.rest_contact_group_item_links import RESTContactGroupItemLinks
+        from ..models.rest_contact_group_item_actions import RESTContactGroupItemActions  # noqa: PLC0415
+        from ..models.rest_contact_group_item_links import RESTContactGroupItemLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         name = d.pop("name", UNSET)

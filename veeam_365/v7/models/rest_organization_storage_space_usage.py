@@ -83,7 +83,7 @@ class RESTOrganizationStorageSpaceUsage:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_organization_storage_space_usage_links import RESTOrganizationStorageSpaceUsageLinks
+        from ..models.rest_organization_storage_space_usage_links import RESTOrganizationStorageSpaceUsageLinks  # noqa: PLC0415
 
         d = dict(src_dict)
 

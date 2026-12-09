@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTTeamsTeamFunSettingsGiphyContentRating(str, Enum):
+class RESTTeamsTeamFunSettingsGiphyContentRating(StrEnum):
     MODERATE = "Moderate"
     STRICT = "Strict"
     UNKNOWNFUTUREVALUE = "UnknownFutureValue"

@@ -162,8 +162,8 @@ class RESTS3CompatibleObjectStorage:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_amazon_bucket_s3_compatible_from_client import RESTAmazonBucketS3CompatibleFromClient
-        from ..models.rests3_compatible_object_storage_links import RESTS3CompatibleObjectStorageLinks
+        from ..models.rest_amazon_bucket_s3_compatible_from_client import RESTAmazonBucketS3CompatibleFromClient  # noqa: PLC0415
+        from ..models.rests3_compatible_object_storage_links import RESTS3CompatibleObjectStorageLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _amazon_bucket_s3_compatible = d.pop("amazonBucketS3Compatible", UNSET)

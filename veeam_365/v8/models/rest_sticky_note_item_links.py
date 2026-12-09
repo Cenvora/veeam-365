@@ -15,8 +15,6 @@ T = TypeVar("T", bound="RESTStickyNoteItemLinks")
 
 @_attrs_define
 class RESTStickyNoteItemLinks:
-    """ """
-
     additional_properties: dict[str, RESTLinkHAL] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -29,7 +27,7 @@ class RESTStickyNoteItemLinks:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_link_hal import RESTLinkHAL
+        from ..models.rest_link_hal import RESTLinkHAL  # noqa: PLC0415
 
         d = dict(src_dict)
         rest_sticky_note_item_links = cls()

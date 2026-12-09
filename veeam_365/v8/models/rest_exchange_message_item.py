@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_exchange_item_importance import RESTExchangeItemImportance
 from ..types import UNSET, Unset
@@ -145,9 +144,9 @@ class RESTExchangeMessageItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_attachment import RESTAttachment
-        from ..models.rest_exchange_message_item_actions import RESTExchangeMessageItemActions
-        from ..models.rest_exchange_message_item_links import RESTExchangeMessageItemLinks
+        from ..models.rest_attachment import RESTAttachment  # noqa: PLC0415
+        from ..models.rest_exchange_message_item_actions import RESTExchangeMessageItemActions  # noqa: PLC0415
+        from ..models.rest_exchange_message_item_links import RESTExchangeMessageItemLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _mailbox_id = d.pop("mailboxId", UNSET)
@@ -170,14 +169,14 @@ class RESTExchangeMessageItem:
         if isinstance(_sent, Unset):
             sent = UNSET
         else:
-            sent = isoparse(_sent)
+            sent = datetime.datetime.fromisoformat(_sent)
 
         _received = d.pop("received", UNSET)
         received: datetime.datetime | Unset
         if isinstance(_received, Unset):
             received = UNSET
         else:
-            received = isoparse(_received)
+            received = datetime.datetime.fromisoformat(_received)
 
         reminder = d.pop("reminder", UNSET)
 

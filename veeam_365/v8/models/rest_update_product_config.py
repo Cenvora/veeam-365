@@ -48,7 +48,7 @@ class RESTUpdateProductConfig:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_automatic_update_settings import RESTAutomaticUpdateSettings
+        from ..models.rest_automatic_update_settings import RESTAutomaticUpdateSettings  # noqa: PLC0415
 
         d = dict(src_dict)
         enable_check_for_updates = d.pop("enableCheckForUpdates")

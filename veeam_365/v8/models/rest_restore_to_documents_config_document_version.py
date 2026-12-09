@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTRestoreToDocumentsConfigDocumentVersion(str, Enum):
+class RESTRestoreToDocumentsConfigDocumentVersion(StrEnum):
     ALL = "All"
     LAST = "Last"
 

@@ -15,8 +15,6 @@ T = TypeVar("T", bound="RestOffice365OrganizationActions")
 
 @_attrs_define
 class RestOffice365OrganizationActions:
-    """ """
-
     additional_properties: dict[str, RESTAction] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -29,7 +27,7 @@ class RestOffice365OrganizationActions:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_action import RESTAction
+        from ..models.rest_action import RESTAction  # noqa: PLC0415
 
         d = dict(src_dict)
         rest_office_365_organization_actions = cls()

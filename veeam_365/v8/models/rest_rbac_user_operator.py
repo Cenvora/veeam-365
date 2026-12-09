@@ -60,8 +60,8 @@ class RESTRbacUserOperator:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_rbac_user import RESTRbacUser
-        from ..models.rest_rbac_user_operator_links import RESTRbacUserOperatorLinks
+        from ..models.rest_rbac_user import RESTRbacUser  # noqa: PLC0415
+        from ..models.rest_rbac_user_operator_links import RESTRbacUserOperatorLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         type_ = RESTRbacOperatorType(d.pop("type"))

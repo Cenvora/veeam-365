@@ -39,7 +39,7 @@ class RESTOrganizationSyncState:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.rest_organization_last_sync_state import RESTOrganizationLastSyncState
+        from ..models.rest_organization_last_sync_state import RESTOrganizationLastSyncState  # noqa: PLC0415
 
         organization_id: str | Unset = UNSET
         if not isinstance(self.organization_id, Unset):
@@ -83,10 +83,10 @@ class RESTOrganizationSyncState:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary
-        from ..models.rest_organization_current_sync_state import RESTOrganizationCurrentSyncState
-        from ..models.rest_organization_last_sync_state import RESTOrganizationLastSyncState
-        from ..models.rest_organization_parts_sync_state import RESTOrganizationPartsSyncState
+        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary  # noqa: PLC0415
+        from ..models.rest_organization_current_sync_state import RESTOrganizationCurrentSyncState  # noqa: PLC0415
+        from ..models.rest_organization_last_sync_state import RESTOrganizationLastSyncState  # noqa: PLC0415
+        from ..models.rest_organization_parts_sync_state import RESTOrganizationPartsSyncState  # noqa: PLC0415
 
         d = dict(src_dict)
         _organization_id = d.pop("organizationId", UNSET)

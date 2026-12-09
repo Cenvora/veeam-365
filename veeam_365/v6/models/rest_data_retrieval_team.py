@@ -61,7 +61,7 @@ class RESTDataRetrievalTeam:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_data_retrieval_team_links import RESTDataRetrievalTeamLinks
+        from ..models.rest_data_retrieval_team_links import RESTDataRetrievalTeamLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _id = d.pop("id", UNSET)

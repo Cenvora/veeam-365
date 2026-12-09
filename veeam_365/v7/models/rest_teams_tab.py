@@ -73,7 +73,7 @@ class RestTeamsTab:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_teams_tab_links import RestTeamsTabLinks
+        from ..models.rest_teams_tab_links import RestTeamsTabLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))

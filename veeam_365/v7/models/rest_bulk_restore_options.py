@@ -224,7 +224,7 @@ class RestBulkRestoreOptions:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_exchange_mailbox import RESTExchangeMailbox
+        from ..models.rest_exchange_mailbox import RESTExchangeMailbox  # noqa: PLC0415
 
         d = dict(src_dict)
         cas_server = d.pop("casServer", UNSET)

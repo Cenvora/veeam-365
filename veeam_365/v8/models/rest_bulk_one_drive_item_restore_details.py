@@ -21,15 +21,15 @@ T = TypeVar("T", bound="RESTBulkOneDriveItemRestoreDetails")
 
 @_attrs_define
 class RESTBulkOneDriveItemRestoreDetails:
-    r"""
+    """
     Attributes:
         id (str): ID of the object.
         item_restore_details_type (RESTItemRestoreDetailsType): Type of the restore operation performed with the object.
         name (str): Name of the restored item.
         item_type (RESTRestoreItemType): Type of the restored item.
         status (RESTRestoreStatus): Status of the restored item.
-        child_items (list[RESTItemRestoreDetailsComposed]): \[If available\] Statistics for child items processed during
-            the restore operation.
+        child_items (list[RESTItemRestoreDetailsComposed]): \\[If available\\] Statistics for child items processed
+            during the restore operation.
         one_drive_web_id (UUID): OneDrive ID. Example: 00000000-0000-0000-0000-000000000000.
         one_drive_site_id (UUID): Site collection ID. Example: 00000000-0000-0000-0000-000000000000.
         one_drive_url (str): OneDrive path.
@@ -108,7 +108,7 @@ class RESTBulkOneDriveItemRestoreDetails:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_item_restore_details_composed import RESTItemRestoreDetailsComposed
+        from ..models.rest_item_restore_details_composed import RESTItemRestoreDetailsComposed  # noqa: PLC0415
 
         d = dict(src_dict)
         id = d.pop("id")

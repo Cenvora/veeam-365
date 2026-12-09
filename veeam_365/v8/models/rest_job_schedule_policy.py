@@ -158,7 +158,7 @@ class RESTJobSchedulePolicy:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_backup_window_settings import RESTBackupWindowSettings
+        from ..models.rest_backup_window_settings import RESTBackupWindowSettings  # noqa: PLC0415
 
         d = dict(src_dict)
 

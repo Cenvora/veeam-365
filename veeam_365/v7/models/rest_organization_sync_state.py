@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_organization_sync_state_status import RESTOrganizationSyncStateStatus
 from ..models.rest_organization_sync_state_type import RESTOrganizationSyncStateType
@@ -83,7 +82,7 @@ class RESTOrganizationSyncState:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary
+        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary  # noqa: PLC0415
 
         d = dict(src_dict)
         _type_ = d.pop("type", UNSET)
@@ -108,7 +107,7 @@ class RESTOrganizationSyncState:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_sync_time_type_0 = isoparse(data)
+                last_sync_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_sync_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

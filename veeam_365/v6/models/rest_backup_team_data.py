@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -73,7 +72,7 @@ class RESTBackupTeamData:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary
+        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary  # noqa: PLC0415
 
         d = dict(src_dict)
         id = d.pop("id")
@@ -90,7 +89,7 @@ class RESTBackupTeamData:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                backed_up_time_type_0 = isoparse(data)
+                backed_up_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return backed_up_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

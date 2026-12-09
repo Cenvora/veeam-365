@@ -60,8 +60,8 @@ class RESTRbacUserItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_rbac_user import RESTRbacUser
-        from ..models.rest_rbac_user_item_links import RESTRbacUserItemLinks
+        from ..models.rest_rbac_user import RESTRbacUser  # noqa: PLC0415
+        from ..models.rest_rbac_user_item_links import RESTRbacUserItemLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         type_ = RESTRbacItemType(d.pop("type"))

@@ -54,7 +54,7 @@ class RESTTeamsChannel:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_teams_channel_links import RESTTeamsChannelLinks
+        from ..models.rest_teams_channel_links import RESTTeamsChannelLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         id = d.pop("id")

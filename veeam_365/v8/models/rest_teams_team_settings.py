@@ -88,10 +88,10 @@ class RESTTeamsTeamSettings:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_teams_team_fun_settings import RESTTeamsTeamFunSettings
-        from ..models.rest_teams_team_guest_settings import RESTTeamsTeamGuestSettings
-        from ..models.rest_teams_team_member_settings import RESTTeamsTeamMemberSettings
-        from ..models.rest_teams_team_messaging_settings import RESTTeamsTeamMessagingSettings
+        from ..models.rest_teams_team_fun_settings import RESTTeamsTeamFunSettings  # noqa: PLC0415
+        from ..models.rest_teams_team_guest_settings import RESTTeamsTeamGuestSettings  # noqa: PLC0415
+        from ..models.rest_teams_team_member_settings import RESTTeamsTeamMemberSettings  # noqa: PLC0415
+        from ..models.rest_teams_team_messaging_settings import RESTTeamsTeamMessagingSettings  # noqa: PLC0415
 
         d = dict(src_dict)
         preferred_data_location = d.pop("preferredDataLocation", UNSET)

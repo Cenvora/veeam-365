@@ -185,8 +185,8 @@ class RESTCopyToFolders:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_one_drive import RESTOneDrive
-        from ..models.rest_one_drive_folder import RESTOneDriveFolder
+        from ..models.rest_one_drive import RESTOneDrive  # noqa: PLC0415
+        from ..models.rest_one_drive_folder import RESTOneDriveFolder  # noqa: PLC0415
 
         d = dict(src_dict)
         _folders = d.pop("folders", UNSET)

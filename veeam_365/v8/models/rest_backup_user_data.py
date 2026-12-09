@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_backup_item_type import RESTBackupItemType
 from ..models.rest_backup_user_account_type import RESTBackupUserAccountType
@@ -202,7 +201,7 @@ class RESTBackupUserData:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary
+        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary  # noqa: PLC0415
 
         d = dict(src_dict)
         item_type = RESTBackupItemType(d.pop("itemType"))
@@ -221,7 +220,7 @@ class RESTBackupUserData:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                mailbox_backed_up_time_type_0 = isoparse(data)
+                mailbox_backed_up_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return mailbox_backed_up_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -238,7 +237,7 @@ class RESTBackupUserData:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                archive_backed_up_time_type_0 = isoparse(data)
+                archive_backed_up_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return archive_backed_up_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -255,7 +254,7 @@ class RESTBackupUserData:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                one_drive_backed_up_time_type_0 = isoparse(data)
+                one_drive_backed_up_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return one_drive_backed_up_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -272,7 +271,7 @@ class RESTBackupUserData:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                personal_site_backed_up_time_type_0 = isoparse(data)
+                personal_site_backed_up_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return personal_site_backed_up_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

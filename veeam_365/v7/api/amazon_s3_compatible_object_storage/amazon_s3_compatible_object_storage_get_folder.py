@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.rest_amazon_folder_to_receive_s3_compatible import RESTAmazonFolderToReceiveS3Compatible
@@ -19,6 +19,7 @@ def _get_kwargs(
     service_point: str,
     custom_region_id: str,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_account_id = str(account_id)
@@ -43,7 +44,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> RESTAmazonFolderToReceiveS3Compatible | RESTExceptionInfo:
     if response.status_code == 200:
         response_200 = RESTAmazonFolderToReceiveS3Compatible.from_dict(response.json())
@@ -56,7 +57,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[RESTAmazonFolderToReceiveS3Compatible | RESTExceptionInfo]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -75,10 +76,10 @@ def sync_detailed(
     service_point: str,
     custom_region_id: str,
 ) -> Response[RESTAmazonFolderToReceiveS3Compatible | RESTExceptionInfo]:
-    r"""Get Folder by Name
+    """Get Folder by Name
 
      Returns information about S3 Compatible, IBM Cloud or Wasabi Cloud object storage folder with the
-    specified name. <div class=\"note\"><strong>NOTE</strong>  </br> If an object storage uses a self-
+    specified name. <div class="note"><strong>NOTE</strong>  </br> If an object storage uses a self-
     signed SSL certificate, you must add this certificate to the trusted root of the server that runs
     Veeam Backup for Microsoft 365 REST API service. Otherwise, this method will not work. </div>
 
@@ -91,7 +92,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTAmazonFolderToReceiveS3Compatible | RESTExceptionInfo]
@@ -121,10 +122,10 @@ def sync(
     service_point: str,
     custom_region_id: str,
 ) -> RESTAmazonFolderToReceiveS3Compatible | RESTExceptionInfo | None:
-    r"""Get Folder by Name
+    """Get Folder by Name
 
      Returns information about S3 Compatible, IBM Cloud or Wasabi Cloud object storage folder with the
-    specified name. <div class=\"note\"><strong>NOTE</strong>  </br> If an object storage uses a self-
+    specified name. <div class="note"><strong>NOTE</strong>  </br> If an object storage uses a self-
     signed SSL certificate, you must add this certificate to the trusted root of the server that runs
     Veeam Backup for Microsoft 365 REST API service. Otherwise, this method will not work. </div>
 
@@ -137,7 +138,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTAmazonFolderToReceiveS3Compatible | RESTExceptionInfo
@@ -162,10 +163,10 @@ async def asyncio_detailed(
     service_point: str,
     custom_region_id: str,
 ) -> Response[RESTAmazonFolderToReceiveS3Compatible | RESTExceptionInfo]:
-    r"""Get Folder by Name
+    """Get Folder by Name
 
      Returns information about S3 Compatible, IBM Cloud or Wasabi Cloud object storage folder with the
-    specified name. <div class=\"note\"><strong>NOTE</strong>  </br> If an object storage uses a self-
+    specified name. <div class="note"><strong>NOTE</strong>  </br> If an object storage uses a self-
     signed SSL certificate, you must add this certificate to the trusted root of the server that runs
     Veeam Backup for Microsoft 365 REST API service. Otherwise, this method will not work. </div>
 
@@ -178,7 +179,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTAmazonFolderToReceiveS3Compatible | RESTExceptionInfo]
@@ -206,10 +207,10 @@ async def asyncio(
     service_point: str,
     custom_region_id: str,
 ) -> RESTAmazonFolderToReceiveS3Compatible | RESTExceptionInfo | None:
-    r"""Get Folder by Name
+    """Get Folder by Name
 
      Returns information about S3 Compatible, IBM Cloud or Wasabi Cloud object storage folder with the
-    specified name. <div class=\"note\"><strong>NOTE</strong>  </br> If an object storage uses a self-
+    specified name. <div class="note"><strong>NOTE</strong>  </br> If an object storage uses a self-
     signed SSL certificate, you must add this certificate to the trusted root of the server that runs
     Veeam Backup for Microsoft 365 REST API service. Otherwise, this method will not work. </div>
 
@@ -222,7 +223,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTAmazonFolderToReceiveS3Compatible | RESTExceptionInfo

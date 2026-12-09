@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTSharePointBulkRestoreStatisticsStatus(str, Enum):
+class RESTSharePointBulkRestoreStatisticsStatus(StrEnum):
     FAILED = "Failed"
     SUCCESS = "Success"
     WARNING = "Warning"

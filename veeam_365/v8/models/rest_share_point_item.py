@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_share_point_folder_type import RESTSharePointFolderType
 from ..types import UNSET, Unset
@@ -118,7 +117,7 @@ class RESTSharePointItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_share_point_item_links import RESTSharePointItemLinks
+        from ..models.rest_share_point_item_links import RESTSharePointItemLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         id = d.pop("id")
@@ -127,11 +126,11 @@ class RESTSharePointItem:
 
         created_by = d.pop("createdBy")
 
-        creation_time = isoparse(d.pop("creationTime"))
+        creation_time = datetime.datetime.fromisoformat(d.pop("creationTime"))
 
         modified_by = d.pop("modifiedBy")
 
-        modification_time = isoparse(d.pop("modificationTime"))
+        modification_time = datetime.datetime.fromisoformat(d.pop("modificationTime"))
 
         _type_ = d.pop("type", UNSET)
         type_: RESTSharePointFolderType | Unset

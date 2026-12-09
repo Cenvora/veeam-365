@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTBackupRepositoryDailyType(str, Enum):
+class RESTBackupRepositoryDailyType(StrEnum):
     EVERYDAY = "Everyday"
     FRIDAY = "Friday"
     MONDAY = "Monday"

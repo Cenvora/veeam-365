@@ -15,11 +15,10 @@ T = TypeVar("T", bound="RESTRestorePointMailboxLinks")
 
 @_attrs_define
 class RESTRestorePointMailboxLinks:
-    """ """
-
     additional_properties: dict[str, RESTLinkHAL] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+
         field_dict: dict[str, Any] = {}
         for prop_name, prop in self.additional_properties.items():
             field_dict[prop_name] = prop.to_dict()
@@ -28,7 +27,7 @@ class RESTRestorePointMailboxLinks:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_link_hal import RESTLinkHAL
+        from ..models.rest_link_hal import RESTLinkHAL  # noqa: PLC0415
 
         d = dict(src_dict)
         rest_restore_point_mailbox_links = cls()

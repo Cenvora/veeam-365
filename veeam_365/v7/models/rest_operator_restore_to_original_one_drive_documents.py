@@ -58,7 +58,7 @@ class RESTOperatorRestoreToOriginalOneDriveDocuments:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_restore_one_drive_document_config import RESTRestoreOneDriveDocumentConfig
+        from ..models.rest_restore_one_drive_document_config import RESTRestoreOneDriveDocumentConfig  # noqa: PLC0415
 
         d = dict(src_dict)
         document_action = RESTOperatorRestoreToOriginalOneDriveDocumentsDocumentAction(d.pop("documentAction"))

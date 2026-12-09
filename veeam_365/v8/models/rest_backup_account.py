@@ -46,7 +46,7 @@ class RESTBackupAccount:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_group_member import RESTGroupMember
+        from ..models.rest_group_member import RESTGroupMember  # noqa: PLC0415
 
         d = dict(src_dict)
         _group_member = d.pop("groupMember", UNSET)

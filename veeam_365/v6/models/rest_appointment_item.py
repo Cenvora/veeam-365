@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -127,9 +126,9 @@ class RESTAppointmentItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_appointment_item_actions import RESTAppointmentItemActions
-        from ..models.rest_appointment_item_links import RESTAppointmentItemLinks
-        from ..models.rest_attachment import RESTAttachment
+        from ..models.rest_appointment_item_actions import RESTAppointmentItemActions  # noqa: PLC0415
+        from ..models.rest_appointment_item_links import RESTAppointmentItemLinks  # noqa: PLC0415
+        from ..models.rest_attachment import RESTAttachment  # noqa: PLC0415
 
         d = dict(src_dict)
         _attachments = d.pop("attachments", UNSET)
@@ -150,14 +149,14 @@ class RESTAppointmentItem:
         if isinstance(_start_time, Unset):
             start_time = UNSET
         else:
-            start_time = isoparse(_start_time)
+            start_time = datetime.datetime.fromisoformat(_start_time)
 
         _end_time = d.pop("endTime", UNSET)
         end_time: datetime.datetime | Unset
         if isinstance(_end_time, Unset):
             end_time = UNSET
         else:
-            end_time = isoparse(_end_time)
+            end_time = datetime.datetime.fromisoformat(_end_time)
 
         location = d.pop("location", UNSET)
 

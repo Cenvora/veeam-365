@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_backup_repository_owner_change_session_status import RESTBackupRepositoryOwnerChangeSessionStatus
 from ..types import UNSET, Unset
@@ -144,7 +143,7 @@ class RESTBackupRepositoryOwnerChangeSession:
         if isinstance(_start_time, Unset):
             start_time = UNSET
         else:
-            start_time = isoparse(_start_time)
+            start_time = datetime.datetime.fromisoformat(_start_time)
 
         def _parse_end_time(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -154,7 +153,7 @@ class RESTBackupRepositoryOwnerChangeSession:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                end_time_type_0 = isoparse(data)
+                end_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return end_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

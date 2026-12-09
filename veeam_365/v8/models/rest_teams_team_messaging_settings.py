@@ -13,13 +13,13 @@ T = TypeVar("T", bound="RESTTeamsTeamMessagingSettings")
 
 @_attrs_define
 class RESTTeamsTeamMessagingSettings:
-    r"""
+    """
     Attributes:
         allow_user_edit_message (bool | Unset): Defines whether users are allowed to edit their messages.
         allow_user_delete_message (bool | Unset): Defines whether users are allowed to delete their messages.
         allow_owner_delete_message (bool | Unset): Defines whether team owners are allowed to delete any message.
-        allow_team_mention (bool | Unset): Defines whether *\@team* mentions are allowed.
-        allow_channel_mention (bool | Unset): Defines whether *\@channel* mentions are allowed.
+        allow_team_mention (bool | Unset): Defines whether *\\@team* mentions are allowed.
+        allow_channel_mention (bool | Unset): Defines whether *\\@channel* mentions are allowed.
     """
 
     allow_user_edit_message: bool | Unset = UNSET

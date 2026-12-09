@@ -64,7 +64,7 @@ class RESTSharePointAttachment:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_share_point_attachment_links import RESTSharePointAttachmentLinks
+        from ..models.rest_share_point_attachment_links import RESTSharePointAttachmentLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         size_bytes = d.pop("sizeBytes", UNSET)

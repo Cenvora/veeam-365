@@ -58,7 +58,7 @@ class RESTSharePointBulkRestoreStatistics:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_extended_common_statistic import RESTExtendedCommonStatistic
+        from ..models.rest_extended_common_statistic import RESTExtendedCommonStatistic  # noqa: PLC0415
 
         d = dict(src_dict)
         _status = d.pop("status", UNSET)

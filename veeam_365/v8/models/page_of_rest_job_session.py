@@ -19,7 +19,7 @@ T = TypeVar("T", bound="PageOfRESTJobSession")
 
 @_attrs_define
 class PageOfRESTJobSession:
-    r"""
+    """
     Attributes:
         offset (int): Excludes from a response page the first N items of a collection resource. The default value is
             *0*.
@@ -29,8 +29,8 @@ class PageOfRESTJobSession:
         set_id (UUID | Unset): ID of this request stored in cache. Using the ID in subsequent requests, you decrease the
             number of requests to the cloud.
         field_links (RESTLinkHALDictionary | Unset): Related resources.
-        total_count (int | None | Unset): \[Returned only if the `includeTotalCount` query parameter is set to *true*\]
-            Total number of items in a collection resource.
+        total_count (int | None | Unset): \\[Returned only if the `includeTotalCount` query parameter is set to
+            *true*\\] Total number of items in a collection resource.
     """
 
     offset: int
@@ -85,8 +85,8 @@ class PageOfRESTJobSession:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_job_session import RESTJobSession
-        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary
+        from ..models.rest_job_session import RESTJobSession  # noqa: PLC0415
+        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary  # noqa: PLC0415
 
         d = dict(src_dict)
         offset = d.pop("offset")

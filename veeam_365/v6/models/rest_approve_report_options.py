@@ -43,7 +43,7 @@ class RESTApproveReportOptions:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_organization_removed_users import RESTOrganizationRemovedUsers
+        from ..models.rest_organization_removed_users import RESTOrganizationRemovedUsers  # noqa: PLC0415
 
         d = dict(src_dict)
         _removed_users = d.pop("removedUsers", UNSET)

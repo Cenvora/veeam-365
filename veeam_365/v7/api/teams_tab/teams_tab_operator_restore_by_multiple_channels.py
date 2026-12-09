@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.rest_exception_info import RESTExceptionInfo
@@ -37,7 +37,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> RESTExceptionInfo | RESTTeamsOperatorRestoreSessionResponse:
     if response.status_code == 200:
         response_200 = RESTTeamsOperatorRestoreSessionResponse.from_dict(response.json())
@@ -50,7 +50,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[RESTExceptionInfo | RESTTeamsOperatorRestoreSessionResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -67,13 +67,13 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: RESTOperatorRestoreTabsOptions,
 ) -> Response[RESTExceptionInfo | RESTTeamsOperatorRestoreSessionResponse]:
-    r"""Restore Tabs of Multiple Channels by Restore Operator
+    """Restore Tabs of Multiple Channels by Restore Operator
 
      Restores backed-up Microsoft Teams tabs of multiple channels using Restore Portal. For more
     information about Restore Portal, see the [Data Restore Using Restore
     Portal](https://helpcenter.veeam.com/docs/vbo365/guide/ssp_restore.html?ver=70) section of the Veeam
-    Backup for Microsoft 365 User Guide. <div class=\"note\"><strong>NOTE</strong>  </br> To restore
-    data using Restore Portal, you must create a restore session for a restore operator. For more
+    Backup for Microsoft 365 User Guide. <div class="note"><strong>NOTE</strong>  </br> To restore data
+    using Restore Portal, you must create a restore session for a restore operator. For more
     information, see [Create Restore Session for Restore
     Operator](#tag/RestoreSession/operation/RestoreSession_OperatorExploreAction). </div>
 
@@ -84,7 +84,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTExceptionInfo | RESTTeamsOperatorRestoreSessionResponse]
@@ -110,13 +110,13 @@ def sync(
     client: AuthenticatedClient | Client,
     body: RESTOperatorRestoreTabsOptions,
 ) -> RESTExceptionInfo | RESTTeamsOperatorRestoreSessionResponse | None:
-    r"""Restore Tabs of Multiple Channels by Restore Operator
+    """Restore Tabs of Multiple Channels by Restore Operator
 
      Restores backed-up Microsoft Teams tabs of multiple channels using Restore Portal. For more
     information about Restore Portal, see the [Data Restore Using Restore
     Portal](https://helpcenter.veeam.com/docs/vbo365/guide/ssp_restore.html?ver=70) section of the Veeam
-    Backup for Microsoft 365 User Guide. <div class=\"note\"><strong>NOTE</strong>  </br> To restore
-    data using Restore Portal, you must create a restore session for a restore operator. For more
+    Backup for Microsoft 365 User Guide. <div class="note"><strong>NOTE</strong>  </br> To restore data
+    using Restore Portal, you must create a restore session for a restore operator. For more
     information, see [Create Restore Session for Restore
     Operator](#tag/RestoreSession/operation/RestoreSession_OperatorExploreAction). </div>
 
@@ -127,7 +127,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTExceptionInfo | RESTTeamsOperatorRestoreSessionResponse
@@ -148,13 +148,13 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: RESTOperatorRestoreTabsOptions,
 ) -> Response[RESTExceptionInfo | RESTTeamsOperatorRestoreSessionResponse]:
-    r"""Restore Tabs of Multiple Channels by Restore Operator
+    """Restore Tabs of Multiple Channels by Restore Operator
 
      Restores backed-up Microsoft Teams tabs of multiple channels using Restore Portal. For more
     information about Restore Portal, see the [Data Restore Using Restore
     Portal](https://helpcenter.veeam.com/docs/vbo365/guide/ssp_restore.html?ver=70) section of the Veeam
-    Backup for Microsoft 365 User Guide. <div class=\"note\"><strong>NOTE</strong>  </br> To restore
-    data using Restore Portal, you must create a restore session for a restore operator. For more
+    Backup for Microsoft 365 User Guide. <div class="note"><strong>NOTE</strong>  </br> To restore data
+    using Restore Portal, you must create a restore session for a restore operator. For more
     information, see [Create Restore Session for Restore
     Operator](#tag/RestoreSession/operation/RestoreSession_OperatorExploreAction). </div>
 
@@ -165,7 +165,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTExceptionInfo | RESTTeamsOperatorRestoreSessionResponse]
@@ -189,13 +189,13 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: RESTOperatorRestoreTabsOptions,
 ) -> RESTExceptionInfo | RESTTeamsOperatorRestoreSessionResponse | None:
-    r"""Restore Tabs of Multiple Channels by Restore Operator
+    """Restore Tabs of Multiple Channels by Restore Operator
 
      Restores backed-up Microsoft Teams tabs of multiple channels using Restore Portal. For more
     information about Restore Portal, see the [Data Restore Using Restore
     Portal](https://helpcenter.veeam.com/docs/vbo365/guide/ssp_restore.html?ver=70) section of the Veeam
-    Backup for Microsoft 365 User Guide. <div class=\"note\"><strong>NOTE</strong>  </br> To restore
-    data using Restore Portal, you must create a restore session for a restore operator. For more
+    Backup for Microsoft 365 User Guide. <div class="note"><strong>NOTE</strong>  </br> To restore data
+    using Restore Portal, you must create a restore session for a restore operator. For more
     information, see [Create Restore Session for Restore
     Operator](#tag/RestoreSession/operation/RestoreSession_OperatorExploreAction). </div>
 
@@ -206,7 +206,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTExceptionInfo | RESTTeamsOperatorRestoreSessionResponse

@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTJobSchedulePolicyPeriodicallyEvery(str, Enum):
+class RESTJobSchedulePolicyPeriodicallyEvery(StrEnum):
     HOURS1 = "Hours1"
     HOURS2 = "Hours2"
     HOURS4 = "Hours4"

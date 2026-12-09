@@ -153,9 +153,9 @@ class RESTAmazonS3CompatibleObjectStorageRepository:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_amazon_bucket_s3_compatible import RESTAmazonBucketS3Compatible
+        from ..models.rest_amazon_bucket_s3_compatible import RESTAmazonBucketS3Compatible  # noqa: PLC0415
         from ..models.rest_amazon_s3_compatible_object_storage_repository_links import (
-            RESTAmazonS3CompatibleObjectStorageRepositoryLinks,
+            RESTAmazonS3CompatibleObjectStorageRepositoryLinks,  # noqa: PLC0415
         )
 
         d = dict(src_dict)

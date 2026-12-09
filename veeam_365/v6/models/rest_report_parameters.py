@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_report_parameters_report_status import RESTReportParametersReportStatus
 from ..types import UNSET, Unset
@@ -94,7 +93,7 @@ class RESTReportParameters:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_monthly_report_interval import RESTMonthlyReportInterval
+        from ..models.rest_monthly_report_interval import RESTMonthlyReportInterval  # noqa: PLC0415
 
         d = dict(src_dict)
         report_id = d.pop("reportID", UNSET)
@@ -113,7 +112,7 @@ class RESTReportParameters:
         if isinstance(_license_expiration_date, Unset):
             license_expiration_date = UNSET
         else:
-            license_expiration_date = isoparse(_license_expiration_date)
+            license_expiration_date = datetime.datetime.fromisoformat(_license_expiration_date)
 
         _license_id = d.pop("licenseID", UNSET)
         license_id: UUID | Unset
@@ -129,7 +128,7 @@ class RESTReportParameters:
         if isinstance(_report_generation_date, Unset):
             report_generation_date = UNSET
         else:
-            report_generation_date = isoparse(_report_generation_date)
+            report_generation_date = datetime.datetime.fromisoformat(_report_generation_date)
 
         _reporting_interval = d.pop("reportingInterval", UNSET)
         reporting_interval: RESTMonthlyReportInterval | Unset

@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTVersionBackupOptionsFromClientSharePointBackupMode(str, Enum):
+class RESTVersionBackupOptionsFromClientSharePointBackupMode(StrEnum):
     ALL = "All"
     LATEST = "Latest"
 

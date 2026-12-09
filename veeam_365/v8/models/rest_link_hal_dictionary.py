@@ -29,7 +29,7 @@ class RESTLinkHALDictionary:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_link_hal import RESTLinkHAL
+        from ..models.rest_link_hal import RESTLinkHAL  # noqa: PLC0415
 
         d = dict(src_dict)
         rest_link_hal_dictionary = cls()

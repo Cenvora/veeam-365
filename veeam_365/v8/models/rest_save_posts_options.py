@@ -58,7 +58,7 @@ class RESTSavePostsOptions:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_teams_post import RESTTeamsPost
+        from ..models.rest_teams_post import RESTTeamsPost  # noqa: PLC0415
 
         d = dict(src_dict)
         channel_id = d.pop("channelId", UNSET)

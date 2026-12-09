@@ -115,8 +115,8 @@ class RESTTeamsSmtpSettingsFromClient:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_teams_smtp_settings_from_client_actions import RESTTeamsSmtpSettingsFromClientActions
-        from ..models.rest_teams_smtp_settings_from_client_links import RESTTeamsSmtpSettingsFromClientLinks
+        from ..models.rest_teams_smtp_settings_from_client_actions import RESTTeamsSmtpSettingsFromClientActions  # noqa: PLC0415
+        from ..models.rest_teams_smtp_settings_from_client_links import RESTTeamsSmtpSettingsFromClientLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         user_password = d.pop("userPassword", UNSET)

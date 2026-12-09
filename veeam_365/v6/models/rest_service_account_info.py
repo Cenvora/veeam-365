@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.azure_storage_endpoint import AzureStorageEndpoint
 from ..models.rest_cloud_service_account_type import RESTCloudServiceAccountType
@@ -139,7 +138,7 @@ class RESTServiceAccountInfo:
         if isinstance(_last_modified, Unset):
             last_modified = UNSET
         else:
-            last_modified = isoparse(_last_modified)
+            last_modified = datetime.datetime.fromisoformat(_last_modified)
 
         rest_service_account_info = cls(
             id=id,

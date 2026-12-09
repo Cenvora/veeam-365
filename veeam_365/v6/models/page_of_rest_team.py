@@ -84,8 +84,8 @@ class PageOfRESTTeam:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary
-        from ..models.rest_team import RESTTeam
+        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary  # noqa: PLC0415
+        from ..models.rest_team import RESTTeam  # noqa: PLC0415
 
         d = dict(src_dict)
         offset = d.pop("offset")

@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class OrganizationGroupGetDataSource(str, Enum):
+class OrganizationGroupGetDataSource(StrEnum):
     PREFERLOCAL = "PreferLocal"
     PREFERLOCALRESYNCED = "PreferLocalResynced"
     PRODUCTION = "Production"

@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTBackupItemType(str, Enum):
+class RESTBackupItemType(StrEnum):
     GROUP = "Group"
     MAILBOX = "Mailbox"
     ONEDRIVE = "OneDrive"

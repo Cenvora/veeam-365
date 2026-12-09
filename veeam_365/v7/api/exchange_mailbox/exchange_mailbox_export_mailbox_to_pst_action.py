@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.exchange_mailbox_export_mailbox_to_pst_action_response_200 import (
@@ -39,7 +39,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> ExchangeMailboxExportMailboxToPstActionResponse200 | RESTExceptionInfo:
     if response.status_code == 200:
         response_200 = ExchangeMailboxExportMailboxToPstActionResponse200.from_dict(response.content)
@@ -52,7 +52,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[ExchangeMailboxExportMailboxToPstActionResponse200 | RESTExceptionInfo]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -69,10 +69,10 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: RESTExportFolderToPst,
 ) -> Response[ExchangeMailboxExportMailboxToPstActionResponse200 | RESTExceptionInfo]:
-    r"""Export Mailbox Data
+    """Export Mailbox Data
 
      Exports backed-up data from a mailbox with the specified ID to a PST file. <div
-    class=\"important\"><strong> IMPORTANT</strong> </br> To export data to PST (Personal Storage Table)
+    class="important"><strong> IMPORTANT</strong> </br> To export data to PST (Personal Storage Table)
     files, you must have a 64-bit version of Microsoft Outlook 2016, Microsoft Outlook 2013 or Microsoft
     Outlook 2010 installed on a computer running restore sessions. </div>
     The request command will look for a specified keyword in data inside the organization mailbox. The
@@ -90,7 +90,7 @@ def sync_detailed(
 
     If downloading of the octet-stream was interrupted for some reason, you can continue downloading the
     remaining part of the file. To do this, send the request again with the additional header *-H
-    \"Range: bytes=0-1023\"*.
+    "Range: bytes=0-1023"*.
 
     Args:
         restore_session_id (UUID):
@@ -99,7 +99,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ExchangeMailboxExportMailboxToPstActionResponse200 | RESTExceptionInfo]
@@ -125,10 +125,10 @@ def sync(
     client: AuthenticatedClient | Client,
     body: RESTExportFolderToPst,
 ) -> ExchangeMailboxExportMailboxToPstActionResponse200 | RESTExceptionInfo | None:
-    r"""Export Mailbox Data
+    """Export Mailbox Data
 
      Exports backed-up data from a mailbox with the specified ID to a PST file. <div
-    class=\"important\"><strong> IMPORTANT</strong> </br> To export data to PST (Personal Storage Table)
+    class="important"><strong> IMPORTANT</strong> </br> To export data to PST (Personal Storage Table)
     files, you must have a 64-bit version of Microsoft Outlook 2016, Microsoft Outlook 2013 or Microsoft
     Outlook 2010 installed on a computer running restore sessions. </div>
     The request command will look for a specified keyword in data inside the organization mailbox. The
@@ -146,7 +146,7 @@ def sync(
 
     If downloading of the octet-stream was interrupted for some reason, you can continue downloading the
     remaining part of the file. To do this, send the request again with the additional header *-H
-    \"Range: bytes=0-1023\"*.
+    "Range: bytes=0-1023"*.
 
     Args:
         restore_session_id (UUID):
@@ -155,7 +155,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ExchangeMailboxExportMailboxToPstActionResponse200 | RESTExceptionInfo
@@ -176,10 +176,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: RESTExportFolderToPst,
 ) -> Response[ExchangeMailboxExportMailboxToPstActionResponse200 | RESTExceptionInfo]:
-    r"""Export Mailbox Data
+    """Export Mailbox Data
 
      Exports backed-up data from a mailbox with the specified ID to a PST file. <div
-    class=\"important\"><strong> IMPORTANT</strong> </br> To export data to PST (Personal Storage Table)
+    class="important"><strong> IMPORTANT</strong> </br> To export data to PST (Personal Storage Table)
     files, you must have a 64-bit version of Microsoft Outlook 2016, Microsoft Outlook 2013 or Microsoft
     Outlook 2010 installed on a computer running restore sessions. </div>
     The request command will look for a specified keyword in data inside the organization mailbox. The
@@ -197,7 +197,7 @@ async def asyncio_detailed(
 
     If downloading of the octet-stream was interrupted for some reason, you can continue downloading the
     remaining part of the file. To do this, send the request again with the additional header *-H
-    \"Range: bytes=0-1023\"*.
+    "Range: bytes=0-1023"*.
 
     Args:
         restore_session_id (UUID):
@@ -206,7 +206,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ExchangeMailboxExportMailboxToPstActionResponse200 | RESTExceptionInfo]
@@ -230,10 +230,10 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: RESTExportFolderToPst,
 ) -> ExchangeMailboxExportMailboxToPstActionResponse200 | RESTExceptionInfo | None:
-    r"""Export Mailbox Data
+    """Export Mailbox Data
 
      Exports backed-up data from a mailbox with the specified ID to a PST file. <div
-    class=\"important\"><strong> IMPORTANT</strong> </br> To export data to PST (Personal Storage Table)
+    class="important"><strong> IMPORTANT</strong> </br> To export data to PST (Personal Storage Table)
     files, you must have a 64-bit version of Microsoft Outlook 2016, Microsoft Outlook 2013 or Microsoft
     Outlook 2010 installed on a computer running restore sessions. </div>
     The request command will look for a specified keyword in data inside the organization mailbox. The
@@ -251,7 +251,7 @@ async def asyncio(
 
     If downloading of the octet-stream was interrupted for some reason, you can continue downloading the
     remaining part of the file. To do this, send the request again with the additional header *-H
-    \"Range: bytes=0-1023\"*.
+    "Range: bytes=0-1023"*.
 
     Args:
         restore_session_id (UUID):
@@ -260,7 +260,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ExchangeMailboxExportMailboxToPstActionResponse200 | RESTExceptionInfo

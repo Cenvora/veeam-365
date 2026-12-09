@@ -58,9 +58,10 @@ This project is an independent, open source Python client for the Veeam Backup f
 5. Fix any warnings/errors
 6. Rename the folder to match the API version (i.e., `v8`)
 7. Run `python patch_enums.py .\veeam_365\{version}` so enums keep values the schema does not list (patched servers send them, even on older API versions) instead of raising
-8. Add the version mapping to versions.py
-9. Write pytest tests
-10. If an older API has been deprecated, delete its folder, json, and version.py entry, then update the supported versions section of the readme
+8. Run `python fix_unset_imports.py .\veeam_365\{version}`: the generator leaves `Unset` out of the imports of operations with more than one request content type (`/token`), so they fail to import
+9. Add the version mapping to versions.py
+10. Write pytest tests
+11. If an older API has been deprecated, delete its folder, json, and version.py entry, then update the supported versions section of the readme
 
 ## Install
 ### From PyPi
@@ -119,7 +120,7 @@ async with VeeamClient(host=..., username=..., password=..., api_version="v8") a
 
 **Optional Parameters:**
 - `verify_ssl` (bool | `ssl.SSLContext` | str, default: `True`): Enable/disable SSL certificate verification, or pass an `ssl.SSLContext` or a CA bundle path
-- `timeout` (float | `httpx.Timeout` | None, default: `30.0`): Timeout for every request, in seconds. `None` disables timeouts.
+- `timeout` (float | `httpx2.Timeout` | None, default: `30.0`): Timeout for every request, in seconds. `None` disables timeouts.
 - `disable_antiforgery_token` (bool, default: `True`): Disable antiforgery token requirement. Set to `True` for programmatic/API clients (recommended). Set to `False` only if using browser-based authentication with cookies.
 
 #### Detect the API version a server serves
@@ -238,14 +239,14 @@ single refresh.
 |---|---|
 | `veeam_365.exceptions.VeeamAuthenticationError` | The server refused the username/password at login. Ask for new credentials. |
 | `veeam_365.exceptions.VeeamSessionError` | The session was rejected mid-use (the server answered with an undecodable, usually empty, body). The session has been dropped; the next call logs in again. The operation is **not** retried. |
-| `httpx.HTTPError`, `OSError`, `TimeoutError` | The server could not be reached, timed out, or answered the login with a 5xx/429. Retry later. These are never wrapped. |
+| `httpx2.HTTPError`, `OSError`, `TimeoutError` | The server could not be reached, timed out, or answered the login with a 5xx/429. Retry later. These are never wrapped. |
 
 Both Veeam exceptions subclass `veeam_365.exceptions.VeeamError` and `PermissionError`.
 A documented error response from an endpoint (such as a 404) is returned as a
 `RESTExceptionInfo` model rather than raised.
 
 ```python
-import httpx
+import httpx2
 from veeam_365.exceptions import VeeamAuthenticationError, VeeamSessionError
 
 try:
@@ -254,7 +255,7 @@ except VeeamAuthenticationError:
     ...  # bad credentials: prompt the user
 except VeeamSessionError:
     ...  # transient: the next call re-authenticates
-except (httpx.HTTPError, OSError, TimeoutError):
+except (httpx2.HTTPError, OSError, TimeoutError):
     ...  # server unreachable
 ```
 

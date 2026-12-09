@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_data_retrieval_from_client_amazon_s3_glacier_retrieval_policy import (
     RESTDataRetrievalFromClientAmazonS3GlacierRetrievalPolicy,
@@ -222,10 +221,10 @@ class RESTDataRetrievalFromClient:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_backup_mailbox_data import RESTBackupMailboxData
-        from ..models.rest_backup_one_drive_data import RESTBackupOneDriveData
-        from ..models.rest_backup_site_data import RESTBackupSiteData
-        from ..models.rest_backup_team_data import RESTBackupTeamData
+        from ..models.rest_backup_mailbox_data import RESTBackupMailboxData  # noqa: PLC0415
+        from ..models.rest_backup_one_drive_data import RESTBackupOneDriveData  # noqa: PLC0415
+        from ..models.rest_backup_site_data import RESTBackupSiteData  # noqa: PLC0415
+        from ..models.rest_backup_team_data import RESTBackupTeamData  # noqa: PLC0415
 
         d = dict(src_dict)
 
@@ -274,7 +273,7 @@ class RESTDataRetrievalFromClient:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                point_in_time_type_0 = isoparse(data)
+                point_in_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return point_in_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

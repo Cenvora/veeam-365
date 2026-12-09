@@ -1,23 +1,21 @@
 import asyncio
-import builtins
 import importlib
 import re
 import ssl
 from collections.abc import Mapping
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from json import JSONDecodeError
 from typing import Any
 
 import attrs
-import httpx
+import httpx2
 
 from .exceptions import VeeamAuthenticationError, VeeamSessionError
 
 # Errors that mean "the server could not be reached or did not answer in time". They are
 # never turned into authentication errors: a caller has to be able to tell a server that
-# is down from a password that is wrong. asyncio.TimeoutError is only an alias of
-# TimeoutError from Python 3.11.
-_TRANSPORT_ERRORS = (httpx.HTTPError, OSError, TimeoutError, asyncio.TimeoutError)
+# is down from a password that is wrong.
+_TRANSPORT_ERRORS = (httpx2.HTTPError, OSError, TimeoutError)
 
 # Statuses on the token endpoint that say "try again later" rather than "wrong password".
 _RETRYABLE_LOGIN_STATUSES = (429,)
@@ -31,23 +29,6 @@ _RETRYABLE_LOGIN_STATUSES = (429,)
 def _camel_to_snake(name: str) -> str:
     s1 = re.sub("(.)([A-Z][a-z]+)", r"\1_\2", name)
     return re.sub("([a-z0-9])([A-Z])", r"\1_\2", s1).lower()
-
-
-def _import_with_unset_patch(module_path: str, package: str):
-    """
-    Import a module with Unset patching to work around generated code issue.
-
-    The generated OpenAPI code uses Unset in type annotations but doesn't import it.
-    This helper temporarily injects Unset into builtins during import.
-    """
-    types_mod = importlib.import_module(f"{package}.types")
-    builtins.Unset = types_mod.Unset
-
-    try:
-        return importlib.import_module(module_path)
-    finally:
-        if hasattr(builtins, "Unset"):
-            delattr(builtins, "Unset")
 
 
 def _is_token(candidate: Any) -> bool:
@@ -100,7 +81,7 @@ def _describe_login_failure(result: Any, status_code: int | None = None) -> str:
 
 
 async def _aclose_generated_client(client: Any) -> None:
-    """Close the httpx.AsyncClient a generated Client created, if it created one."""
+    """Close the httpx2.AsyncClient a generated Client created, if it created one."""
     if client is None:
         return
     async_client = getattr(client, "_async_client", None)
@@ -127,7 +108,7 @@ class ApiNamespace:
         self._base = base_module
 
     def __getattr__(self, name: str):
-        mod = _import_with_unset_patch(f"{self._base}.{name}", self._client.package)
+        mod = importlib.import_module(f"{self._base}.{name}")
         return mod.asyncio
 
 
@@ -149,7 +130,7 @@ class VeeamClient:
     Errors:
     - VeeamAuthenticationError: the password login was refused.
     - VeeamSessionError: the session was rejected mid-use; the next call re-authenticates.
-    - httpx.HTTPError / OSError / TimeoutError: the server could not be reached. These
+    - httpx2.HTTPError / OSError / TimeoutError: the server could not be reached. These
       propagate unchanged.
 
     Use ``async with VeeamClient(...) as vc:`` or call ``close()`` when done.
@@ -163,7 +144,7 @@ class VeeamClient:
         api_version: str,
         verify_ssl: bool | ssl.SSLContext | str = True,
         disable_antiforgery_token: bool = True,
-        timeout: float | httpx.Timeout | None = 30.0,
+        timeout: float | httpx2.Timeout | None = 30.0,
     ):
         self.host = host
         self.username = username
@@ -172,10 +153,10 @@ class VeeamClient:
         self.verify_ssl = verify_ssl
         self.disable_antiforgery_token = disable_antiforgery_token
         # None is an explicit opt-out: no timeout at all.
-        if timeout is None or isinstance(timeout, httpx.Timeout):
-            self.timeout: httpx.Timeout | None = timeout
+        if timeout is None or isinstance(timeout, httpx2.Timeout):
+            self.timeout: httpx2.Timeout | None = timeout
         else:
-            self.timeout = httpx.Timeout(timeout)
+            self.timeout = httpx2.Timeout(timeout)
 
         from .versions import VERSION_TO_PACKAGE
 
@@ -188,10 +169,10 @@ class VeeamClient:
         self._access_token = None
         self._refresh_token = None
         self._expires_at: datetime | None = None
-        # Serialises authentication so concurrent calls share one refresh. From Python
-        # 3.10 an asyncio.Lock binds to a loop on first use, not on construction.
+        # Serialises authentication so concurrent calls share one refresh. An asyncio.Lock
+        # binds to a loop on first use, not on construction.
         self._auth_lock = asyncio.Lock()
-        # Extra keyword arguments for the underlying httpx.AsyncClient (tests inject a
+        # Extra keyword arguments for the underlying httpx2.AsyncClient (tests inject a
         # transport here).
         self._httpx_args: dict[str, Any] = {}
 
@@ -229,7 +210,7 @@ class VeeamClient:
 
         return TokenDataBody(grant_type=getattr(TokenDataBodyGrantType, grant), **fields)
 
-    async def _request_token(self, body) -> tuple[int, Any, httpx.Response]:
+    async def _request_token(self, body) -> tuple[int, Any, httpx2.Response]:
         """POST to the token endpoint; return (status code, parsed result, response).
 
         The parsed result is an OAuthTokenResponse, a RESTExceptionInfo, the raw JSON
@@ -240,7 +221,7 @@ class VeeamClient:
         The request goes through a short-lived unauthenticated client: an expired
         bearer token has no business on a token request.
         """
-        token_mod = _import_with_unset_patch(f"{self.package}.api.auth.token", self.package)
+        token_mod = importlib.import_module(f"{self.package}.api.auth.token")
         Client, _ = self._client_classes()
 
         token_client = Client(**self._client_kwargs())
@@ -307,7 +288,7 @@ class VeeamClient:
 
         self._access_token = token.access_token
         self._refresh_token = token.refresh_token
-        self._expires_at = datetime.now(timezone.utc) + timedelta(seconds=token.expires_in - 30)
+        self._expires_at = datetime.now(UTC) + timedelta(seconds=token.expires_in - 30)
 
         old = self._client
         self._client = AuthenticatedClient(
@@ -321,7 +302,7 @@ class VeeamClient:
             self._client is not None
             and self._access_token is not None
             and self._expires_at is not None
-            and datetime.now(timezone.utc) < self._expires_at
+            and datetime.now(UTC) < self._expires_at
         )
 
     async def _refresh_token_if_needed(self):
@@ -382,7 +363,7 @@ class VeeamClient:
 
         # direct operation
         if "." in name:
-            mod = _import_with_unset_patch(f"{self.package}.api.{name}", self.package)
+            mod = importlib.import_module(f"{self.package}.api.{name}")
             return mod.asyncio
 
         # namespace

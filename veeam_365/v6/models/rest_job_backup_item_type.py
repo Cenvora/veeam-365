@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTJobBackupItemType(str, Enum):
+class RESTJobBackupItemType(StrEnum):
     GROUP = "Group"
     ONEDRIVEFOLDERS = "OneDriveFolders"
     PARTIALORGANIZATION = "PartialOrganization"

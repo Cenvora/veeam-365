@@ -1,15 +1,15 @@
 """Tests for VeeamClient authentication, refresh and session handling.
 
-The generated SDK runs for real against an httpx.MockTransport, so request encoding and
+The generated SDK runs for real against an httpx2.MockTransport, so request encoding and
 response parsing are exercised rather than mocked out.
 """
 
 import asyncio
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from urllib.parse import parse_qs
 
-import httpx
+import httpx2
 import pytest
 
 from veeam_365.client import VeeamClient, _camel_to_snake
@@ -26,7 +26,7 @@ PASSWORD = "SuperSecretPassword"
 
 
 def token_json(n):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     return {
         "access_token": f"access-{n}",
         "refresh_token": f"refresh-{n}",
@@ -42,7 +42,7 @@ class FakeServer:
     """A VB365 REST API stand-in.
 
     ``password_result`` / ``refresh_result`` are "ok" to issue a token, or an
-    httpx.Response to answer with, or an exception to raise.
+    httpx2.Response to answer with, or an exception to raise.
     """
 
     def __init__(self, password_result="ok", refresh_result="ok", api_result="ok"):
@@ -54,7 +54,7 @@ class FakeServer:
         self.issued = 0
         self.token_delay = 0.0
 
-    async def handler(self, request: httpx.Request) -> httpx.Response:
+    async def handler(self, request: httpx2.Request) -> httpx2.Response:
         if request.url.path.endswith("/token"):
             form = {k: v[0] for k, v in parse_qs(request.content.decode()).items()}
             grant = form["grant_type"]
@@ -76,7 +76,7 @@ class FakeServer:
         self.api_auth.append(request.headers.get("authorization"))
         return self._answer(
             self.api_result,
-            lambda: httpx.Response(
+            lambda: httpx2.Response(
                 200,
                 json={
                     "version": "8.0",
@@ -87,15 +87,15 @@ class FakeServer:
 
     def _issue(self):
         self.issued += 1
-        return httpx.Response(200, json=token_json(self.issued))
+        return httpx2.Response(200, json=token_json(self.issued))
 
     @staticmethod
     def _answer(result, ok):
         if isinstance(result, BaseException):
             raise result
-        if isinstance(result, httpx.Response):
+        if isinstance(result, httpx2.Response):
             # A fresh copy: a Response is single-use once a transport hands it out.
-            return httpx.Response(
+            return httpx2.Response(
                 result.status_code, content=result.content, headers=result.headers
             )
         return ok()
@@ -110,7 +110,7 @@ def make_client(server=None, api_version="v8", **kwargs):
         **kwargs,
     )
     if server is not None:
-        vc._httpx_args = {"transport": httpx.MockTransport(server.handler)}
+        vc._httpx_args = {"transport": httpx2.MockTransport(server.handler)}
     return vc
 
 
@@ -119,7 +119,7 @@ def service_instance(vc):
 
 
 def expire(vc):
-    vc._expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+    vc._expires_at = datetime.now(UTC) - timedelta(seconds=1)
 
 
 # ---------------------------------------------------------------------------
@@ -181,13 +181,13 @@ def test_exception_hierarchy():
 
 
 def test_timeout_defaults_to_30_seconds():
-    assert make_client().timeout == httpx.Timeout(30.0)
+    assert make_client().timeout == httpx2.Timeout(30.0)
 
 
 def test_timeout_float_and_none():
-    assert make_client(timeout=5).timeout == httpx.Timeout(5)
+    assert make_client(timeout=5).timeout == httpx2.Timeout(5)
     assert make_client(timeout=None).timeout is None
-    custom = httpx.Timeout(10.0, connect=2.0)
+    custom = httpx2.Timeout(10.0, connect=2.0)
     assert make_client(timeout=custom).timeout is custom
 
 
@@ -197,9 +197,9 @@ async def test_timeout_and_verify_applied_to_generated_clients():
     vc = make_client(server, timeout=7.5, verify_ssl=False)
     await vc.connect()
     try:
-        assert vc._client._timeout == httpx.Timeout(7.5)
+        assert vc._client._timeout == httpx2.Timeout(7.5)
         assert vc._client._verify_ssl is False
-        assert vc._client.get_async_httpx_client().timeout == httpx.Timeout(7.5)
+        assert vc._client.get_async_httpx_client().timeout == httpx2.Timeout(7.5)
     finally:
         await vc.close()
 
@@ -210,7 +210,7 @@ async def test_no_timeout_opt_out_reaches_httpx():
     vc = make_client(server, timeout=None)
     await vc.connect()
     try:
-        assert vc._client.get_async_httpx_client().timeout == httpx.Timeout(None)
+        assert vc._client.get_async_httpx_client().timeout == httpx2.Timeout(None)
     finally:
         await vc.close()
 
@@ -230,7 +230,7 @@ async def test_login_success(api_version):
         assert vc._access_token == "access-1"
         assert vc._expires_at.tzinfo is not None
         # 3600s lifetime minus the 30s safety margin
-        remaining = vc._expires_at - datetime.now(timezone.utc)
+        remaining = vc._expires_at - datetime.now(UTC)
         assert timedelta(seconds=3560) < remaining <= timedelta(seconds=3570)
 
         result = await vc.call(service_instance(vc))
@@ -250,14 +250,14 @@ async def test_call_connects_on_first_use():
 @pytest.mark.parametrize(
     "response",
     [
-        httpx.Response(
+        httpx2.Response(
             401, json={"message": "Access denied", "errorCode": "ResourceAccessDenied"}
         ),
-        httpx.Response(401, json={"message": "Denied", "errorCode": "NotInTheEnum"}),
-        httpx.Response(
+        httpx2.Response(401, json={"message": "Denied", "errorCode": "NotInTheEnum"}),
+        httpx2.Response(
             400, json={"error": "invalid_grant", "error_description": "bad password"}
         ),
-        httpx.Response(401),
+        httpx2.Response(401),
     ],
     ids=["rest-exception-info", "unknown-error-code", "oauth-error", "empty-body"],
 )
@@ -276,7 +276,7 @@ async def test_login_rejected_raises_authentication_error(response):
 @pytest.mark.asyncio
 async def test_login_error_message_is_reported():
     server = FakeServer(
-        password_result=httpx.Response(
+        password_result=httpx2.Response(
             401,
             json={
                 "message": "Invalid user name or password",
@@ -292,7 +292,7 @@ async def test_login_error_message_is_reported():
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     "error",
-    [httpx.ConnectError("connection refused"), httpx.ReadTimeout("timed out")],
+    [httpx2.ConnectError("connection refused"), httpx2.ReadTimeout("timed out")],
     ids=["connect-error", "timeout"],
 )
 async def test_connect_to_down_server_propagates_transport_error(error):
@@ -307,10 +307,10 @@ async def test_connect_to_down_server_propagates_transport_error(error):
 
 @pytest.mark.asyncio
 async def test_login_server_error_is_not_an_authentication_error():
-    server = FakeServer(password_result=httpx.Response(503, text="Service Unavailable"))
+    server = FakeServer(password_result=httpx2.Response(503, text="Service Unavailable"))
     vc = make_client(server)
 
-    with pytest.raises(httpx.HTTPStatusError) as info:
+    with pytest.raises(httpx2.HTTPStatusError) as info:
         await vc.connect()
 
     assert not isinstance(info.value, VeeamError)
@@ -341,7 +341,7 @@ async def test_refresh_error_falls_back_to_password():
     async with make_client(server) as vc:
         await vc.connect()
         expire(vc)
-        server.refresh_result = httpx.Response(
+        server.refresh_result = httpx2.Response(
             400,
             json={"message": "Refresh token is invalid", "errorCode": "Unauthorized"},
         )
@@ -359,7 +359,7 @@ async def test_refresh_empty_body_falls_back_to_password():
     async with make_client(server) as vc:
         await vc.connect()
         expire(vc)
-        server.refresh_result = httpx.Response(401)
+        server.refresh_result = httpx2.Response(401)
 
         await vc.call(service_instance(vc))
 
@@ -372,10 +372,10 @@ async def test_refresh_error_and_password_rejected_raises_authentication_error()
     async with make_client(server) as vc:
         await vc.connect()
         expire(vc)
-        server.refresh_result = httpx.Response(
+        server.refresh_result = httpx2.Response(
             400, json={"message": "Refresh token is invalid"}
         )
-        server.password_result = httpx.Response(
+        server.password_result = httpx2.Response(
             401, json={"message": "Password changed"}
         )
 
@@ -396,9 +396,9 @@ async def test_refresh_transport_error_propagates_without_password_fallback():
     async with make_client(server) as vc:
         await vc.connect()
         expire(vc)
-        server.refresh_result = httpx.ConnectError("connection refused")
+        server.refresh_result = httpx2.ConnectError("connection refused")
 
-        with pytest.raises(httpx.ConnectError):
+        with pytest.raises(httpx2.ConnectError):
             await vc.call(service_instance(vc))
 
         assert server.grants == ["password", "refresh_token"]
@@ -437,7 +437,7 @@ async def test_undecodable_response_raises_session_error_and_reauthenticates():
     server = FakeServer()
     async with make_client(server) as vc:
         await vc.connect()
-        server.api_result = httpx.Response(401)  # empty body
+        server.api_result = httpx2.Response(401)  # empty body
 
         with pytest.raises(VeeamSessionError, match="undecodable response") as info:
             await vc.call(service_instance(vc))
@@ -458,7 +458,7 @@ async def test_undecodable_response_raises_session_error_and_reauthenticates():
 @pytest.mark.asyncio
 async def test_undecodable_response_is_not_retried():
     """Retrying could repeat a non-idempotent operation such as starting a restore."""
-    server = FakeServer(api_result=httpx.Response(401))
+    server = FakeServer(api_result=httpx2.Response(401))
     async with make_client(server) as vc:
         with pytest.raises(VeeamSessionError):
             await vc.call(service_instance(vc))
@@ -468,7 +468,7 @@ async def test_undecodable_response_is_not_retried():
 @pytest.mark.asyncio
 async def test_documented_error_result_is_returned():
     server = FakeServer(
-        api_result=httpx.Response(
+        api_result=httpx2.Response(
             404, json={"message": "Not found", "errorCode": "ResourceNotFound"}
         )
     )
@@ -509,13 +509,13 @@ async def test_replaced_clients_are_closed():
 async def test_token_request_clients_are_closed(monkeypatch):
     server = FakeServer()
     created = []
-    real = httpx.AsyncClient.__init__
+    real = httpx2.AsyncClient.__init__
 
     def tracking_init(self, *args, **kwargs):
         created.append(self)
         real(self, *args, **kwargs)
 
-    monkeypatch.setattr(httpx.AsyncClient, "__init__", tracking_init)
+    monkeypatch.setattr(httpx2.AsyncClient, "__init__", tracking_init)
 
     async with make_client(server) as vc:
         await vc.connect()
@@ -523,7 +523,7 @@ async def test_token_request_clients_are_closed(monkeypatch):
         await vc.call(service_instance(vc))
         live = vc._client.get_async_httpx_client()
 
-    assert all(c.is_closed for c in created), "every httpx client must be closed"
+    assert all(c.is_closed for c in created), "every httpx2 client must be closed"
     assert live in created
 
 

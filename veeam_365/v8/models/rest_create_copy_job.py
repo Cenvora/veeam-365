@@ -72,7 +72,7 @@ class RESTCreateCopyJob:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_copy_job_schedule_policy import RESTCopyJobSchedulePolicy
+        from ..models.rest_copy_job_schedule_policy import RESTCopyJobSchedulePolicy  # noqa: PLC0415
 
         d = dict(src_dict)
         backup_job_id = UUID(d.pop("backupJobId"))

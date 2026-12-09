@@ -2,7 +2,7 @@
 
 Both concrete errors subclass :class:`PermissionError`, so code written against the older
 behaviour (which raised a bare ``PermissionError``) keeps working. Transport failures
-(``httpx.HTTPError``, ``OSError``, ``TimeoutError``) are never wrapped in these: they
+(``httpx2.HTTPError``, ``OSError``, ``TimeoutError``) are never wrapped in these: they
 propagate as-is so a caller can tell "server unreachable" from "credentials refused".
 """
 

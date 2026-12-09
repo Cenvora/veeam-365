@@ -68,8 +68,8 @@ class RESTLicensingReportPlatformType:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_licensing_report_organization import RESTLicensingReportOrganization
-        from ..models.rest_licensing_report_summary import RESTLicensingReportSummary
+        from ..models.rest_licensing_report_organization import RESTLicensingReportOrganization  # noqa: PLC0415
+        from ..models.rest_licensing_report_summary import RESTLicensingReportSummary  # noqa: PLC0415
 
         d = dict(src_dict)
         _platform_id = d.pop("platformId", UNSET)

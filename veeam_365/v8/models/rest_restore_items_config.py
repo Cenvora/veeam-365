@@ -137,7 +137,7 @@ class RESTRestoreItemsConfig:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_share_point_item import RESTSharePointItem
+        from ..models.rest_share_point_item import RESTSharePointItem  # noqa: PLC0415
 
         d = dict(src_dict)
         _items = d.pop("items", UNSET)

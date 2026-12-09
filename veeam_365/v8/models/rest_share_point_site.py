@@ -58,7 +58,7 @@ class RESTSharePointSite:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_share_point_site_links import RESTSharePointSiteLinks
+        from ..models.rest_share_point_site_links import RESTSharePointSiteLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         id = d.pop("id", UNSET)

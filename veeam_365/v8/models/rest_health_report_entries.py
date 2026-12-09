@@ -15,8 +15,6 @@ T = TypeVar("T", bound="RESTHealthReportEntries")
 
 @_attrs_define
 class RESTHealthReportEntries:
-    """ """
-
     additional_properties: dict[str, RESTHealthReportEntry] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -29,7 +27,7 @@ class RESTHealthReportEntries:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_health_report_entry import RESTHealthReportEntry
+        from ..models.rest_health_report_entry import RESTHealthReportEntry  # noqa: PLC0415
 
         d = dict(src_dict)
         rest_health_report_entries = cls()

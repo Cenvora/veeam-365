@@ -58,7 +58,7 @@ class RESTRestorePointSite:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_restore_point_site_links import RESTRestorePointSiteLinks
+        from ..models.rest_restore_point_site_links import RESTRestorePointSiteLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         site_id = d.pop("siteId", UNSET)

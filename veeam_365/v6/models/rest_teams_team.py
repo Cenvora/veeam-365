@@ -88,7 +88,7 @@ class RESTTeamsTeam:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_teams_team_links import RESTTeamsTeamLinks
+        from ..models.rest_teams_team_links import RESTTeamsTeamLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))

@@ -91,8 +91,8 @@ class RESTSharePointSmtpSettings:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_share_point_smtp_settings_actions import RESTSharePointSmtpSettingsActions
-        from ..models.rest_share_point_smtp_settings_links import RESTSharePointSmtpSettingsLinks
+        from ..models.rest_share_point_smtp_settings_actions import RESTSharePointSmtpSettingsActions  # noqa: PLC0415
+        from ..models.rest_share_point_smtp_settings_links import RESTSharePointSmtpSettingsLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         enable_notification = d.pop("enableNotification", UNSET)

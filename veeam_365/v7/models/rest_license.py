@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_license_status import RESTLicenseStatus
 from ..models.rest_license_type import RESTLicenseType
@@ -167,7 +166,7 @@ class RESTLicense:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                license_expires_type_0 = isoparse(data)
+                license_expires_type_0 = datetime.datetime.fromisoformat(data)
 
                 return license_expires_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -184,7 +183,7 @@ class RESTLicense:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                grace_period_expires_type_0 = isoparse(data)
+                grace_period_expires_type_0 = datetime.datetime.fromisoformat(data)
 
                 return grace_period_expires_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

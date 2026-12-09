@@ -116,8 +116,8 @@ class RESTCreateBackupJob:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_job_item_composed import RESTJobItemComposed
-        from ..models.rest_job_schedule_policy import RESTJobSchedulePolicy
+        from ..models.rest_job_item_composed import RESTJobItemComposed  # noqa: PLC0415
+        from ..models.rest_job_schedule_policy import RESTJobSchedulePolicy  # noqa: PLC0415
 
         d = dict(src_dict)
         backup_type = RESTCreateBackupJobBackupType(d.pop("backupType"))

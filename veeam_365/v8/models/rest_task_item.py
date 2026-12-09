@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_task_item_status import RESTTaskItemStatus
 from ..types import UNSET, Unset
@@ -115,8 +114,8 @@ class RESTTaskItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_task_item_actions import RESTTaskItemActions
-        from ..models.rest_task_item_links import RESTTaskItemLinks
+        from ..models.rest_task_item_actions import RESTTaskItemActions  # noqa: PLC0415
+        from ..models.rest_task_item_links import RESTTaskItemLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _mailbox_id = d.pop("mailboxId", UNSET)
@@ -140,14 +139,14 @@ class RESTTaskItem:
         if isinstance(_start_date, Unset):
             start_date = UNSET
         else:
-            start_date = isoparse(_start_date)
+            start_date = datetime.datetime.fromisoformat(_start_date)
 
         _due_date = d.pop("dueDate", UNSET)
         due_date: datetime.datetime | Unset
         if isinstance(_due_date, Unset):
             due_date = UNSET
         else:
-            due_date = isoparse(_due_date)
+            due_date = datetime.datetime.fromisoformat(_due_date)
 
         owner = d.pop("owner", UNSET)
 

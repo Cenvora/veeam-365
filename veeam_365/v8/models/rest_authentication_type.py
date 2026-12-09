@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTAuthenticationType(str, Enum):
+class RESTAuthenticationType(StrEnum):
     CUSTOMSMTP = "CustomSmtp"
     GOOGLEGMAIL = "GoogleGmail"
     MICROSOFT365 = "Microsoft365"

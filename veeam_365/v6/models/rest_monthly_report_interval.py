@@ -6,7 +6,6 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -52,14 +51,14 @@ class RESTMonthlyReportInterval:
         if isinstance(_start_of_interval, Unset):
             start_of_interval = UNSET
         else:
-            start_of_interval = isoparse(_start_of_interval)
+            start_of_interval = datetime.datetime.fromisoformat(_start_of_interval)
 
         _end_of_interval = d.pop("endOfInterval", UNSET)
         end_of_interval: datetime.datetime | Unset
         if isinstance(_end_of_interval, Unset):
             end_of_interval = UNSET
         else:
-            end_of_interval = isoparse(_end_of_interval)
+            end_of_interval = datetime.datetime.fromisoformat(_end_of_interval)
 
         rest_monthly_report_interval = cls(
             start_of_interval=start_of_interval,

@@ -17,7 +17,7 @@ T = TypeVar("T", bound="RESTItemRestoreDetailsComposed")
 
 @_attrs_define
 class RESTItemRestoreDetailsComposed:
-    r"""
+    """
     Attributes:
         item_restore_details_type (RESTItemRestoreDetailsType): Type of the restore operation performed with the object.
         id (str | Unset): ID of the object.
@@ -37,7 +37,7 @@ class RESTItemRestoreDetailsComposed:
         skipped_mailbox_items_count (int | Unset): Number of items that were either unchanged or missing in the original
             location. Such items are skipped during the restore operation.
         cannot_continue_mailbox_error (str | Unset): Error that occurred during the restore operation.
-        child_items (list[RESTItemRestoreDetailsComposed] | Unset): \[If available\] Statistics for child items
+        child_items (list[RESTItemRestoreDetailsComposed] | Unset): \\[If available\\] Statistics for child items
             processed during the restore operation.
         one_drive_web_id (UUID | Unset): OneDrive ID. Example: 00000000-0000-0000-0000-000000000000.
         one_drive_site_id (UUID | Unset): Site collection ID. Example: 00000000-0000-0000-0000-000000000000.

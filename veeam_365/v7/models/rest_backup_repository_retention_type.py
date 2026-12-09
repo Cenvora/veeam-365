@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTBackupRepositoryRetentionType(str, Enum):
+class RESTBackupRepositoryRetentionType(StrEnum):
     ITEMLEVEL = "ItemLevel"
     SNAPSHOTBASED = "SnapshotBased"
 

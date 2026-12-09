@@ -43,7 +43,7 @@ class RESTRescanOptions:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_item_guid_id import RESTItemGuidId
+        from ..models.rest_item_guid_id import RESTItemGuidId  # noqa: PLC0415
 
         d = dict(src_dict)
         _proxies = d.pop("proxies", UNSET)
