@@ -12,11 +12,6 @@ import httpx2
 
 from .exceptions import VeeamAuthenticationError, VeeamSessionError
 
-# Errors that mean "the server could not be reached or did not answer in time". They are
-# never turned into authentication errors: a caller has to be able to tell a server that
-# is down from a password that is wrong.
-_TRANSPORT_ERRORS = (httpx2.HTTPError, OSError, TimeoutError)
-
 # Statuses on the token endpoint that say "try again later" rather than "wrong password".
 _RETRYABLE_LOGIN_STATUSES = (429,)
 
@@ -325,15 +320,13 @@ class VeeamClient:
             # non-token result has to fall back or every later call retries the same
             # dead refresh token.
             #
-            # Transport errors propagate: the server is unreachable, and falling back to
-            # the password grant would only hit it again.
-            try:
-                body = self._token_body("REFRESH_TOKEN", refresh_token=self._refresh_token)
-                _, token, _ = await self._request_token(body)
-            except _TRANSPORT_ERRORS:
-                raise
-            except Exception:
-                token = None
+            # Nothing is caught here. _request_token already turns a response that does
+            # not parse into a non-token result, which falls back below. Transport errors
+            # propagate: the server is unreachable, and the password grant would only hit
+            # it again. An error building the body is a bug, and falling back on it would
+            # quietly resend the password instead of surfacing the bug.
+            body = self._token_body("REFRESH_TOKEN", refresh_token=self._refresh_token)
+            _, token, _ = await self._request_token(body)
 
             if not _is_token(token):
                 self._invalidate_session()
@@ -381,7 +374,7 @@ class VeeamClient:
 
         client = self._client
         try:
-            return await fn(client=client, *args, **kwargs)
+            return await fn(*args, client=client, **kwargs)
         except JSONDecodeError as err:
             # VB365 answers a rejected token with an empty body, which the generated
             # parser reports as "Expecting value: line 1 column 1 (char 0)" — the same

@@ -28,4 +28,4 @@ class VeeamSessionError(VeeamError, PermissionError):
     """
 
 
-__all__ = ["VeeamError", "VeeamAuthenticationError", "VeeamSessionError"]
+__all__ = ["VeeamAuthenticationError", "VeeamError", "VeeamSessionError"]
