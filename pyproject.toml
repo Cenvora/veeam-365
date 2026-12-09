@@ -67,3 +67,13 @@ testpaths = ["tests"]
 asyncio_mode = "strict"
 asyncio_default_fixture_loop_scope = "function"
 
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+# The versioned packages are openapi-python-client output: the generator runs ruff on them
+# itself, and hand edits would be lost at the next regeneration
+extend-exclude = ["veeam_365/v[0-9]*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "RUF", "FURB", "BLE"]
