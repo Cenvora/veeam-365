@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTRestoreSiteConfigDocumentLastVersionAction(str, Enum):
+class RESTRestoreSiteConfigDocumentLastVersionAction(StrEnum):
     MERGE = "Merge"
     OVERWRITE = "Overwrite"
 

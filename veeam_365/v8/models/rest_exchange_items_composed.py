@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_exchange_item_importance import RESTExchangeItemImportance
 from ..models.rest_task_item_status import RESTTaskItemStatus
@@ -340,9 +339,9 @@ class RESTExchangeItemsComposed:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_attachment import RESTAttachment
-        from ..models.rest_exchange_items_composed_actions import RESTExchangeItemsComposedActions
-        from ..models.rest_exchange_items_composed_links import RESTExchangeItemsComposedLinks
+        from ..models.rest_attachment import RESTAttachment  # noqa: PLC0415
+        from ..models.rest_exchange_items_composed_actions import RESTExchangeItemsComposedActions  # noqa: PLC0415
+        from ..models.rest_exchange_items_composed_links import RESTExchangeItemsComposedLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _mailbox_id = d.pop("mailboxId", UNSET)
@@ -370,14 +369,14 @@ class RESTExchangeItemsComposed:
         if isinstance(_start_time, Unset):
             start_time = UNSET
         else:
-            start_time = isoparse(_start_time)
+            start_time = datetime.datetime.fromisoformat(_start_time)
 
         _end_time = d.pop("endTime", UNSET)
         end_time: datetime.datetime | Unset
         if isinstance(_end_time, Unset):
             end_time = UNSET
         else:
-            end_time = isoparse(_end_time)
+            end_time = datetime.datetime.fromisoformat(_end_time)
 
         location = d.pop("location", UNSET)
 
@@ -440,7 +439,7 @@ class RESTExchangeItemsComposed:
         if isinstance(_posted_on, Unset):
             posted_on = UNSET
         else:
-            posted_on = isoparse(_posted_on)
+            posted_on = datetime.datetime.fromisoformat(_posted_on)
 
         _importance = d.pop("importance", UNSET)
         importance: RESTExchangeItemImportance | Unset
@@ -460,14 +459,14 @@ class RESTExchangeItemsComposed:
         if isinstance(_sent, Unset):
             sent = UNSET
         else:
-            sent = isoparse(_sent)
+            sent = datetime.datetime.fromisoformat(_sent)
 
         _received = d.pop("received", UNSET)
         received: datetime.datetime | Unset
         if isinstance(_received, Unset):
             received = UNSET
         else:
-            received = isoparse(_received)
+            received = datetime.datetime.fromisoformat(_received)
 
         reminder = d.pop("reminder", UNSET)
 
@@ -480,7 +479,7 @@ class RESTExchangeItemsComposed:
         if isinstance(_date, Unset):
             date = UNSET
         else:
-            date = isoparse(_date)
+            date = datetime.datetime.fromisoformat(_date)
 
         _status = d.pop("status", UNSET)
         status: RESTTaskItemStatus | Unset
@@ -496,14 +495,14 @@ class RESTExchangeItemsComposed:
         if isinstance(_start_date, Unset):
             start_date = UNSET
         else:
-            start_date = isoparse(_start_date)
+            start_date = datetime.datetime.fromisoformat(_start_date)
 
         _due_date = d.pop("dueDate", UNSET)
         due_date: datetime.datetime | Unset
         if isinstance(_due_date, Unset):
             due_date = UNSET
         else:
-            due_date = isoparse(_due_date)
+            due_date = datetime.datetime.fromisoformat(_due_date)
 
         owner = d.pop("owner", UNSET)
 

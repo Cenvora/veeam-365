@@ -44,7 +44,7 @@ class RESTLicenseUsage:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_platform_type_license_usage import RESTPlatformTypeLicenseUsage
+        from ..models.rest_platform_type_license_usage import RESTPlatformTypeLicenseUsage  # noqa: PLC0415
 
         d = dict(src_dict)
         _platform_types = d.pop("platformTypes", UNSET)

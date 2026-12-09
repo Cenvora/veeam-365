@@ -205,10 +205,10 @@ class RESTAmazonS3AwsObjectStorageRepository:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_amazon_archiver_appliance import RESTAmazonArchiverAppliance
-        from ..models.rest_amazon_bucket_s3_aws import RESTAmazonBucketS3Aws
+        from ..models.rest_amazon_archiver_appliance import RESTAmazonArchiverAppliance  # noqa: PLC0415
+        from ..models.rest_amazon_bucket_s3_aws import RESTAmazonBucketS3Aws  # noqa: PLC0415
         from ..models.rest_amazon_s3_aws_object_storage_repository_links import (
-            RESTAmazonS3AwsObjectStorageRepositoryLinks,
+            RESTAmazonS3AwsObjectStorageRepositoryLinks,  # noqa: PLC0415
         )
 
         d = dict(src_dict)

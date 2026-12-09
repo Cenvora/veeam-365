@@ -61,9 +61,9 @@ class RESTMonthlyReport:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_report_organization import RESTReportOrganization
-        from ..models.rest_report_parameters import RESTReportParameters
-        from ..models.rest_report_summary import RESTReportSummary
+        from ..models.rest_report_organization import RESTReportOrganization  # noqa: PLC0415
+        from ..models.rest_report_parameters import RESTReportParameters  # noqa: PLC0415
+        from ..models.rest_report_summary import RESTReportSummary  # noqa: PLC0415
 
         d = dict(src_dict)
         _report_parameters = d.pop("reportParameters", UNSET)

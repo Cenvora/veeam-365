@@ -83,7 +83,7 @@ class RESTItemRestoreStatistics:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_restore_object import RESTRestoreObject
+        from ..models.rest_restore_object import RESTRestoreObject  # noqa: PLC0415
 
         d = dict(src_dict)
         total_items_count = d.pop("totalItemsCount", UNSET)

@@ -63,7 +63,7 @@ class RESTJobOneDriveFoldersItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_job_one_drive_folders_item_links import RESTJobOneDriveFoldersItemLinks
+        from ..models.rest_job_one_drive_folders_item_links import RESTJobOneDriveFoldersItemLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _type_ = d.pop("type", UNSET)

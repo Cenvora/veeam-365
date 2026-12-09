@@ -35,7 +35,7 @@ class RESTBackupRepositoryMaintenanceSessionStartRequest:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.rest_backup_repository_maintenance_session_waiting_config import (
-            RESTBackupRepositoryMaintenanceSessionWaitingConfig,
+            RESTBackupRepositoryMaintenanceSessionWaitingConfig,  # noqa: PLC0415
         )
 
         repository_ids = []
@@ -66,7 +66,7 @@ class RESTBackupRepositoryMaintenanceSessionStartRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.rest_backup_repository_maintenance_session_waiting_config import (
-            RESTBackupRepositoryMaintenanceSessionWaitingConfig,
+            RESTBackupRepositoryMaintenanceSessionWaitingConfig,  # noqa: PLC0415
         )
 
         d = dict(src_dict)

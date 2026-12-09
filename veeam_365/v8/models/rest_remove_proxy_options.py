@@ -64,7 +64,7 @@ class RESTRemoveProxyOptions:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_ssh_settings_from_client import RESTSshSettingsFromClient
+        from ..models.rest_ssh_settings_from_client import RESTSshSettingsFromClient  # noqa: PLC0415
 
         d = dict(src_dict)
         force = d.pop("force", UNSET)

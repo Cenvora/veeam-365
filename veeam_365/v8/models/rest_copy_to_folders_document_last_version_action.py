@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTCopyToFoldersDocumentLastVersionAction(str, Enum):
+class RESTCopyToFoldersDocumentLastVersionAction(StrEnum):
     MERGE = "Merge"
     OVERWRITE = "Overwrite"
 

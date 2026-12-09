@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.exchange_item_export_item_to_pst_action_response_200 import ExchangeItemExportItemToPstActionResponse200
@@ -39,7 +39,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> ExchangeItemExportItemToPstActionResponse200 | RESTExceptionInfo:
     if response.status_code == 200:
         response_200 = ExchangeItemExportItemToPstActionResponse200.from_dict(response.content)
@@ -52,7 +52,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[ExchangeItemExportItemToPstActionResponse200 | RESTExceptionInfo]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -70,9 +70,9 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: RESTExportToPstOptions,
 ) -> Response[ExchangeItemExportItemToPstActionResponse200 | RESTExceptionInfo]:
-    r"""Export Mailbox Item
+    """Export Mailbox Item
 
-     Exports a backed-up item with the specified ID to a PST file. <div class=\"important\"><strong>
+     Exports a backed-up item with the specified ID to a PST file. <div class="important"><strong>
     IMPORTANT</strong> </br> To export data to PST (Personal Storage Table) files, you must have a
     64-bit version of Microsoft Outlook 2016, Microsoft Outlook 2013 or Microsoft Outlook 2010 installed
     on a computer running restore sessions. </div>
@@ -92,7 +92,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ExchangeItemExportItemToPstActionResponse200 | RESTExceptionInfo]
@@ -120,9 +120,9 @@ def sync(
     client: AuthenticatedClient | Client,
     body: RESTExportToPstOptions,
 ) -> ExchangeItemExportItemToPstActionResponse200 | RESTExceptionInfo | None:
-    r"""Export Mailbox Item
+    """Export Mailbox Item
 
-     Exports a backed-up item with the specified ID to a PST file. <div class=\"important\"><strong>
+     Exports a backed-up item with the specified ID to a PST file. <div class="important"><strong>
     IMPORTANT</strong> </br> To export data to PST (Personal Storage Table) files, you must have a
     64-bit version of Microsoft Outlook 2016, Microsoft Outlook 2013 or Microsoft Outlook 2010 installed
     on a computer running restore sessions. </div>
@@ -142,7 +142,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ExchangeItemExportItemToPstActionResponse200 | RESTExceptionInfo
@@ -165,9 +165,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: RESTExportToPstOptions,
 ) -> Response[ExchangeItemExportItemToPstActionResponse200 | RESTExceptionInfo]:
-    r"""Export Mailbox Item
+    """Export Mailbox Item
 
-     Exports a backed-up item with the specified ID to a PST file. <div class=\"important\"><strong>
+     Exports a backed-up item with the specified ID to a PST file. <div class="important"><strong>
     IMPORTANT</strong> </br> To export data to PST (Personal Storage Table) files, you must have a
     64-bit version of Microsoft Outlook 2016, Microsoft Outlook 2013 or Microsoft Outlook 2010 installed
     on a computer running restore sessions. </div>
@@ -187,7 +187,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ExchangeItemExportItemToPstActionResponse200 | RESTExceptionInfo]
@@ -213,9 +213,9 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: RESTExportToPstOptions,
 ) -> ExchangeItemExportItemToPstActionResponse200 | RESTExceptionInfo | None:
-    r"""Export Mailbox Item
+    """Export Mailbox Item
 
-     Exports a backed-up item with the specified ID to a PST file. <div class=\"important\"><strong>
+     Exports a backed-up item with the specified ID to a PST file. <div class="important"><strong>
     IMPORTANT</strong> </br> To export data to PST (Personal Storage Table) files, you must have a
     64-bit version of Microsoft Outlook 2016, Microsoft Outlook 2013 or Microsoft Outlook 2010 installed
     on a computer running restore sessions. </div>
@@ -235,7 +235,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ExchangeItemExportItemToPstActionResponse200 | RESTExceptionInfo

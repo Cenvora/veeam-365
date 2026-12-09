@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class AzureStorageEndpoint(str, Enum):
+class AzureStorageEndpoint(StrEnum):
     CHINA = "China"
     GERMANY = "Germany"
     GLOBAL = "Global"

@@ -69,7 +69,7 @@ class RESTDataRetrievalWeb:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_data_retrieval_web_links import RESTDataRetrievalWebLinks
+        from ..models.rest_data_retrieval_web_links import RESTDataRetrievalWebLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _site_id = d.pop("SiteId", UNSET)

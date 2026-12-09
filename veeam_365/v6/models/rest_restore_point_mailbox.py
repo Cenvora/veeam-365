@@ -71,7 +71,7 @@ class RESTRestorePointMailbox:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_restore_point_mailbox_links import RESTRestorePointMailboxLinks
+        from ..models.rest_restore_point_mailbox_links import RESTRestorePointMailboxLinks  # noqa: PLC0415
 
         d = dict(src_dict)
 

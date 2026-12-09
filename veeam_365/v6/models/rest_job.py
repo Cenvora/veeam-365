@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_job_backup_type import RESTJobBackupType
 from ..models.rest_job_last_status import RESTJobLastStatus
@@ -173,9 +172,9 @@ class RESTJob:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_job_item_composed import RESTJobItemComposed
-        from ..models.rest_job_links import RESTJobLinks
-        from ..models.rest_job_schedule_policy import RESTJobSchedulePolicy
+        from ..models.rest_job_item_composed import RESTJobItemComposed  # noqa: PLC0415
+        from ..models.rest_job_links import RESTJobLinks  # noqa: PLC0415
+        from ..models.rest_job_schedule_policy import RESTJobSchedulePolicy  # noqa: PLC0415
 
         d = dict(src_dict)
         description = d.pop("description", UNSET)
@@ -265,7 +264,7 @@ class RESTJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_run_type_0 = isoparse(data)
+                last_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -282,7 +281,7 @@ class RESTJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_run_type_0 = isoparse(data)
+                next_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

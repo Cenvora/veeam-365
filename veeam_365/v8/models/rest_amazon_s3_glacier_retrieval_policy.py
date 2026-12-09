@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTAmazonS3GlacierRetrievalPolicy(str, Enum):
+class RESTAmazonS3GlacierRetrievalPolicy(StrEnum):
     BULK = "Bulk"
     EXPEDITED = "Expedited"
     STANDARD = "Standard"

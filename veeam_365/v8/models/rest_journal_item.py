@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -104,8 +103,8 @@ class RESTJournalItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_journal_item_actions import RESTJournalItemActions
-        from ..models.rest_journal_item_links import RESTJournalItemLinks
+        from ..models.rest_journal_item_actions import RESTJournalItemActions  # noqa: PLC0415
+        from ..models.rest_journal_item_links import RESTJournalItemLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _mailbox_id = d.pop("mailboxId", UNSET)
@@ -120,7 +119,7 @@ class RESTJournalItem:
         if isinstance(_start_time, Unset):
             start_time = UNSET
         else:
-            start_time = isoparse(_start_time)
+            start_time = datetime.datetime.fromisoformat(_start_time)
 
         duration = d.pop("duration", UNSET)
 

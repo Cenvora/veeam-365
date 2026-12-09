@@ -77,10 +77,10 @@ class RESTAmazonArchiverAppliance:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_amazon_instance_type import RESTAmazonInstanceType
-        from ..models.rest_amazon_security_group import RESTAmazonSecurityGroup
-        from ..models.rest_amazon_subnet import RESTAmazonSubnet
-        from ..models.rest_amazon_vpc import RESTAmazonVpc
+        from ..models.rest_amazon_instance_type import RESTAmazonInstanceType  # noqa: PLC0415
+        from ..models.rest_amazon_security_group import RESTAmazonSecurityGroup  # noqa: PLC0415
+        from ..models.rest_amazon_subnet import RESTAmazonSubnet  # noqa: PLC0415
+        from ..models.rest_amazon_vpc import RESTAmazonVpc  # noqa: PLC0415
 
         d = dict(src_dict)
         _instance_type = d.pop("instanceType", UNSET)

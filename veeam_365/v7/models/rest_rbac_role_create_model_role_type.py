@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTRbacRoleCreateModelRoleType(str, Enum):
+class RESTRbacRoleCreateModelRoleType(StrEnum):
     ENTIREORGANIZATION = "EntireOrganization"
     SPECIFICOBJECTS = "SpecificObjects"
 

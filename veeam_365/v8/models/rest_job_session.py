@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_job_session_job_session_config_type import RESTJobSessionJobSessionConfigType
 from ..models.rest_job_session_job_type import RESTJobSessionJobType
@@ -194,8 +193,8 @@ class RESTJobSession:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_job_statistics import RESTJobStatistics
-        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary
+        from ..models.rest_job_statistics import RESTJobStatistics  # noqa: PLC0415
+        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary  # noqa: PLC0415
 
         d = dict(src_dict)
         _id = d.pop("id", UNSET)
@@ -240,7 +239,7 @@ class RESTJobSession:
         if isinstance(_creation_time, Unset):
             creation_time = UNSET
         else:
-            creation_time = isoparse(_creation_time)
+            creation_time = datetime.datetime.fromisoformat(_creation_time)
 
         def _parse_end_time(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -250,7 +249,7 @@ class RESTJobSession:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                end_time_type_0 = isoparse(data)
+                end_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return end_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

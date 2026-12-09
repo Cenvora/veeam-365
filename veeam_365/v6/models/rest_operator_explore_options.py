@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_operator_explore_options_type import RESTOperatorExploreOptionsType
 from ..types import UNSET, Unset
@@ -89,7 +88,7 @@ class RESTOperatorExploreOptions:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_rbac_item_composed import RESTRbacItemComposed
+        from ..models.rest_rbac_item_composed import RESTRbacItemComposed  # noqa: PLC0415
 
         d = dict(src_dict)
 
@@ -101,7 +100,7 @@ class RESTOperatorExploreOptions:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                date_time_type_0 = isoparse(data)
+                date_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return date_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

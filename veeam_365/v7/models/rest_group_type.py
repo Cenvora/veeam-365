@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTGroupType(str, Enum):
+class RESTGroupType(StrEnum):
     DISTRIBUTION = "Distribution"
     DYNAMICDISTRIBUTION = "DynamicDistribution"
     OFFICE365 = "Office365"

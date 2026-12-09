@@ -69,7 +69,7 @@ class RESTDataRetrievalOneDrive:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_data_retrieval_one_drive_links import RESTDataRetrievalOneDriveLinks
+        from ..models.rest_data_retrieval_one_drive_links import RESTDataRetrievalOneDriveLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _site_id = d.pop("SiteId", UNSET)

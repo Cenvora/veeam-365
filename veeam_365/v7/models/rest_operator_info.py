@@ -49,7 +49,7 @@ class RESTOperatorInfo:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_operator_info_links import RESTOperatorInfoLinks
+        from ..models.rest_operator_info_links import RESTOperatorInfoLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         is_operator = d.pop("isOperator")

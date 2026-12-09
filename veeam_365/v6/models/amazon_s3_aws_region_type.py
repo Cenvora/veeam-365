@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class AmazonS3AwsRegionType(str, Enum):
+class AmazonS3AwsRegionType(StrEnum):
     CHINA = "China"
     GLOBAL = "Global"
     USGOVERNMENT = "USGovernment"

@@ -15,8 +15,6 @@ T = TypeVar("T", bound="RESTSharePointFolderLinks")
 
 @_attrs_define
 class RESTSharePointFolderLinks:
-    """ """
-
     additional_properties: dict[str, RESTLinkHAL] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -29,7 +27,7 @@ class RESTSharePointFolderLinks:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_link_hal import RESTLinkHAL
+        from ..models.rest_link_hal import RESTLinkHAL  # noqa: PLC0415
 
         d = dict(src_dict)
         rest_share_point_folder_links = cls()

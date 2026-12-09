@@ -60,8 +60,8 @@ class RESTLicensingPlatformInfo:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_licensing_group_info import RESTLicensingGroupInfo
-        from ..models.rest_platform_info import RESTPlatformInfo
+        from ..models.rest_licensing_group_info import RESTLicensingGroupInfo  # noqa: PLC0415
+        from ..models.rest_platform_info import RESTPlatformInfo  # noqa: PLC0415
 
         d = dict(src_dict)
 

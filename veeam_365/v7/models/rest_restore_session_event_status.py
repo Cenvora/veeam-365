@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTRestoreSessionEventStatus(str, Enum):
+class RESTRestoreSessionEventStatus(StrEnum):
     CANCELLED = "Cancelled"
     FAILED = "Failed"
     RUNNING = "Running"

@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTExportObjectStorageType(str, Enum):
+class RESTExportObjectStorageType(StrEnum):
     AZUREBLOB = "AzureBlob"
 
     _missing_ = classmethod(keep_unknown_value)

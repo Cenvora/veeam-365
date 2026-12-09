@@ -113,7 +113,7 @@ class RESTBackupRepositoryFromClient:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.rest_object_storage_composed import RESTObjectStorageComposed
+        from ..models.rest_object_storage_composed import RESTObjectStorageComposed  # noqa: PLC0415
 
         retention_type = self.retention_type.value
 
@@ -285,7 +285,7 @@ class RESTBackupRepositoryFromClient:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_object_storage_composed import RESTObjectStorageComposed
+        from ..models.rest_object_storage_composed import RESTObjectStorageComposed  # noqa: PLC0415
 
         d = dict(src_dict)
         retention_type = RESTBackupRepositoryFromClientRetentionType(d.pop("retentionType"))

@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_copy_job_last_status import RESTCopyJobLastStatus
 from ..types import UNSET, Unset
@@ -151,8 +150,8 @@ class RESTCopyJob:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_copy_job_links import RESTCopyJobLinks
-        from ..models.rest_copy_job_schedule_policy import RESTCopyJobSchedulePolicy
+        from ..models.rest_copy_job_links import RESTCopyJobLinks  # noqa: PLC0415
+        from ..models.rest_copy_job_schedule_policy import RESTCopyJobSchedulePolicy  # noqa: PLC0415
 
         d = dict(src_dict)
 
@@ -224,7 +223,7 @@ class RESTCopyJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_run_type_0 = isoparse(data)
+                last_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -241,7 +240,7 @@ class RESTCopyJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_run_type_0 = isoparse(data)
+                next_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -258,7 +257,7 @@ class RESTCopyJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_backup_type_0 = isoparse(data)
+                last_backup_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_backup_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

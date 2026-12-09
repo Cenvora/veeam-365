@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTRestoreObjectType(str, Enum):
+class RESTRestoreObjectType(StrEnum):
     ITEM = "Item"
     LIST = "List"
     SITE = "Site"

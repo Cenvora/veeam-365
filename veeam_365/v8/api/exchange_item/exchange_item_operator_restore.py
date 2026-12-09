@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.rest_exception_info import RESTExceptionInfo
@@ -37,7 +37,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> RESTExceptionInfo | RESTOperatorRestoreResponse:
     if response.status_code == 200:
         response_200 = RESTOperatorRestoreResponse.from_dict(response.json())
@@ -50,7 +50,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[RESTExceptionInfo | RESTOperatorRestoreResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -67,13 +67,13 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: RESTOperatorRestoreOptions,
 ) -> Response[RESTExceptionInfo | RESTOperatorRestoreResponse]:
-    r"""Restore Mailbox Items by Restore Operator
+    """Restore Mailbox Items by Restore Operator
 
      Restores backed-up mailbox items using Restore Portal. For more information about Restore Portal,
     see the [Data Restore Using Restore
     Portal](https://helpcenter.veeam.com/docs/vbo365/guide/ssp_restore.html?ver=8) section of the Veeam
-    Backup for Microsoft 365 User Guide. <div class=\"note\"><strong>NOTE</strong> </br> You must create
-    a restore session for a restore operator. For more information, see [Create Restore Session for
+    Backup for Microsoft 365 User Guide. <div class="note"><strong>NOTE</strong> </br> You must create a
+    restore session for a restore operator. For more information, see [Create Restore Session for
     Restore Operator](RestoreSession#operation/RestoreSession_OperatorExploreAction). </div>
 
     Args:
@@ -83,7 +83,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTExceptionInfo | RESTOperatorRestoreResponse]
@@ -109,13 +109,13 @@ def sync(
     client: AuthenticatedClient | Client,
     body: RESTOperatorRestoreOptions,
 ) -> RESTExceptionInfo | RESTOperatorRestoreResponse | None:
-    r"""Restore Mailbox Items by Restore Operator
+    """Restore Mailbox Items by Restore Operator
 
      Restores backed-up mailbox items using Restore Portal. For more information about Restore Portal,
     see the [Data Restore Using Restore
     Portal](https://helpcenter.veeam.com/docs/vbo365/guide/ssp_restore.html?ver=8) section of the Veeam
-    Backup for Microsoft 365 User Guide. <div class=\"note\"><strong>NOTE</strong> </br> You must create
-    a restore session for a restore operator. For more information, see [Create Restore Session for
+    Backup for Microsoft 365 User Guide. <div class="note"><strong>NOTE</strong> </br> You must create a
+    restore session for a restore operator. For more information, see [Create Restore Session for
     Restore Operator](RestoreSession#operation/RestoreSession_OperatorExploreAction). </div>
 
     Args:
@@ -125,7 +125,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTExceptionInfo | RESTOperatorRestoreResponse
@@ -146,13 +146,13 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: RESTOperatorRestoreOptions,
 ) -> Response[RESTExceptionInfo | RESTOperatorRestoreResponse]:
-    r"""Restore Mailbox Items by Restore Operator
+    """Restore Mailbox Items by Restore Operator
 
      Restores backed-up mailbox items using Restore Portal. For more information about Restore Portal,
     see the [Data Restore Using Restore
     Portal](https://helpcenter.veeam.com/docs/vbo365/guide/ssp_restore.html?ver=8) section of the Veeam
-    Backup for Microsoft 365 User Guide. <div class=\"note\"><strong>NOTE</strong> </br> You must create
-    a restore session for a restore operator. For more information, see [Create Restore Session for
+    Backup for Microsoft 365 User Guide. <div class="note"><strong>NOTE</strong> </br> You must create a
+    restore session for a restore operator. For more information, see [Create Restore Session for
     Restore Operator](RestoreSession#operation/RestoreSession_OperatorExploreAction). </div>
 
     Args:
@@ -162,7 +162,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTExceptionInfo | RESTOperatorRestoreResponse]
@@ -186,13 +186,13 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: RESTOperatorRestoreOptions,
 ) -> RESTExceptionInfo | RESTOperatorRestoreResponse | None:
-    r"""Restore Mailbox Items by Restore Operator
+    """Restore Mailbox Items by Restore Operator
 
      Restores backed-up mailbox items using Restore Portal. For more information about Restore Portal,
     see the [Data Restore Using Restore
     Portal](https://helpcenter.veeam.com/docs/vbo365/guide/ssp_restore.html?ver=8) section of the Veeam
-    Backup for Microsoft 365 User Guide. <div class=\"note\"><strong>NOTE</strong> </br> You must create
-    a restore session for a restore operator. For more information, see [Create Restore Session for
+    Backup for Microsoft 365 User Guide. <div class="note"><strong>NOTE</strong> </br> You must create a
+    restore session for a restore operator. For more information, see [Create Restore Session for
     Restore Operator](RestoreSession#operation/RestoreSession_OperatorExploreAction). </div>
 
     Args:
@@ -202,7 +202,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTExceptionInfo | RESTOperatorRestoreResponse

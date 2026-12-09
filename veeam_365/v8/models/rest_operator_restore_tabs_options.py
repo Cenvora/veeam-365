@@ -66,7 +66,7 @@ class RESTOperatorRestoreTabsOptions:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_teams_tab import RestTeamsTab
+        from ..models.rest_teams_tab import RestTeamsTab  # noqa: PLC0415
 
         d = dict(src_dict)
         restore_changed_tabs = d.pop("restoreChangedTabs")

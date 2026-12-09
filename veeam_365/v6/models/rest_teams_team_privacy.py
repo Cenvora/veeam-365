@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTTeamsTeamPrivacy(str, Enum):
+class RESTTeamsTeamPrivacy(StrEnum):
     HIDDENMEMBERSHIP = "HiddenMembership"
     PRIVATE = "Private"
     PUBLIC = "Public"

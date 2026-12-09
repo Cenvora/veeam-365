@@ -6,7 +6,6 @@ from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_organization_last_sync_state_result import RESTOrganizationLastSyncStateResult
 from ..models.rest_organization_last_sync_state_type import RESTOrganizationLastSyncStateType
@@ -94,14 +93,14 @@ class RESTOrganizationLastSyncState:
         if isinstance(_start_time, Unset):
             start_time = UNSET
         else:
-            start_time = isoparse(_start_time)
+            start_time = datetime.datetime.fromisoformat(_start_time)
 
         _end_time = d.pop("endTime", UNSET)
         end_time: datetime.datetime | Unset
         if isinstance(_end_time, Unset):
             end_time = UNSET
         else:
-            end_time = isoparse(_end_time)
+            end_time = datetime.datetime.fromisoformat(_end_time)
 
         def _parse_error(data: object) -> None | str | Unset:
             if data is None:

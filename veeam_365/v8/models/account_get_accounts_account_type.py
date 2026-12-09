@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class AccountGetAccountsAccountType(str, Enum):
+class AccountGetAccountsAccountType(StrEnum):
     AMAZONS3ACCOUNT = "amazonS3Account"
     AMAZONS3COMPATIBLEACCOUNT = "amazonS3CompatibleAccount"
     AZUREBLOBACCOUNT = "azureBlobAccount"

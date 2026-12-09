@@ -67,7 +67,7 @@ class RESTDataRetrievalMailbox:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_data_retrieval_mailbox_links import RESTDataRetrievalMailboxLinks
+        from ..models.rest_data_retrieval_mailbox_links import RESTDataRetrievalMailboxLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _id = d.pop("id", UNSET)

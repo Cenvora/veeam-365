@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_logged_in_organization_type import RESTLoggedInOrganizationType
 from ..types import UNSET, Unset
@@ -105,7 +104,7 @@ class RESTLoggedInOrganization:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_logged_in_organization_actions import RESTLoggedInOrganizationActions
+        from ..models.rest_logged_in_organization_actions import RESTLoggedInOrganizationActions  # noqa: PLC0415
 
         d = dict(src_dict)
         id = d.pop("id", UNSET)
@@ -138,7 +137,7 @@ class RESTLoggedInOrganization:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                first_backuptime_type_0 = isoparse(data)
+                first_backuptime_type_0 = datetime.datetime.fromisoformat(data)
 
                 return first_backuptime_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -155,7 +154,7 @@ class RESTLoggedInOrganization:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_backuptime_type_0 = isoparse(data)
+                last_backuptime_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_backuptime_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

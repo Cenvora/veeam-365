@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -102,7 +101,7 @@ class RESTOneDriveDocument:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_one_drive_document_links import RESTOneDriveDocumentLinks
+        from ..models.rest_one_drive_document_links import RESTOneDriveDocumentLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         size_bytes = d.pop("sizeBytes")
@@ -113,11 +112,11 @@ class RESTOneDriveDocument:
 
         created_by = d.pop("createdBy")
 
-        creation_time = isoparse(d.pop("creationTime"))
+        creation_time = datetime.datetime.fromisoformat(d.pop("creationTime"))
 
         modified_by = d.pop("modifiedBy")
 
-        modification_time = isoparse(d.pop("modificationTime"))
+        modification_time = datetime.datetime.fromisoformat(d.pop("modificationTime"))
 
         inherited_permissions = d.pop("inheritedPermissions", UNSET)
 

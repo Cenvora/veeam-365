@@ -6,7 +6,6 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -66,7 +65,7 @@ class RESTDeviceCodeInfo:
         if isinstance(_expires_on_utc, Unset):
             expires_on_utc = UNSET
         else:
-            expires_on_utc = isoparse(_expires_on_utc)
+            expires_on_utc = datetime.datetime.fromisoformat(_expires_on_utc)
 
         message = d.pop("message", UNSET)
 

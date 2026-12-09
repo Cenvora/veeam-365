@@ -55,7 +55,7 @@ class RESTJobPersonalSitesItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_job_personal_sites_item_links import RESTJobPersonalSitesItemLinks
+        from ..models.rest_job_personal_sites_item_links import RESTJobPersonalSitesItemLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _type_ = d.pop("type", UNSET)

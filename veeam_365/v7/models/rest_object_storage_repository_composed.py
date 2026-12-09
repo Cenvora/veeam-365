@@ -256,14 +256,14 @@ class RESTObjectStorageRepositoryComposed:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_amazon_archiver_appliance import RESTAmazonArchiverAppliance
-        from ..models.rest_amazon_bucket_s3_aws import RESTAmazonBucketS3Aws
-        from ..models.rest_amazon_bucket_s3_compatible import RESTAmazonBucketS3Compatible
-        from ..models.rest_azure_archiver_appliance import RESTAzureArchiverAppliance
-        from ..models.rest_azure_container import RESTAzureContainer
-        from ..models.rest_azure_subscription import RESTAzureSubscription
-        from ..models.rest_object_storage_repository_composed_links import RESTObjectStorageRepositoryComposedLinks
-        from ..models.rest_service_account_info import RESTServiceAccountInfo
+        from ..models.rest_amazon_archiver_appliance import RESTAmazonArchiverAppliance  # noqa: PLC0415
+        from ..models.rest_amazon_bucket_s3_aws import RESTAmazonBucketS3Aws  # noqa: PLC0415
+        from ..models.rest_amazon_bucket_s3_compatible import RESTAmazonBucketS3Compatible  # noqa: PLC0415
+        from ..models.rest_azure_archiver_appliance import RESTAzureArchiverAppliance  # noqa: PLC0415
+        from ..models.rest_azure_container import RESTAzureContainer  # noqa: PLC0415
+        from ..models.rest_azure_subscription import RESTAzureSubscription  # noqa: PLC0415
+        from ..models.rest_object_storage_repository_composed_links import RESTObjectStorageRepositoryComposedLinks  # noqa: PLC0415
+        from ..models.rest_service_account_info import RESTServiceAccountInfo  # noqa: PLC0415
 
         d = dict(src_dict)
         _amazon_bucket_s3_compatible = d.pop("amazonBucketS3Compatible", UNSET)

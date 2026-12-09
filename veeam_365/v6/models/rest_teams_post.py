@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -94,8 +93,8 @@ class RESTTeamsPost:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_attach_info import RESTAttachInfo
-        from ..models.rest_teams_post_links import RESTTeamsPostLinks
+        from ..models.rest_attach_info import RESTAttachInfo  # noqa: PLC0415
+        from ..models.rest_teams_post_links import RESTTeamsPostLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         post_id = d.pop("postId", UNSET)
@@ -111,14 +110,14 @@ class RESTTeamsPost:
         if isinstance(_created_time, Unset):
             created_time = UNSET
         else:
-            created_time = isoparse(_created_time)
+            created_time = datetime.datetime.fromisoformat(_created_time)
 
         _last_modified_time = d.pop("lastModifiedTime", UNSET)
         last_modified_time: datetime.datetime | Unset
         if isinstance(_last_modified_time, Unset):
             last_modified_time = UNSET
         else:
-            last_modified_time = isoparse(_last_modified_time)
+            last_modified_time = datetime.datetime.fromisoformat(_last_modified_time)
 
         _attachments = d.pop("attachments", UNSET)
         attachments: list[RESTAttachInfo] | Unset = UNSET

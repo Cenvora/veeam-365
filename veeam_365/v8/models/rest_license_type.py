@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTLicenseType(str, Enum):
+class RESTLicenseType(StrEnum):
     AWSPRIVATEOFFER = "AwsPrivateOffer"
     COMMUNITY = "Community"
     EVALUATION = "Evaluation"

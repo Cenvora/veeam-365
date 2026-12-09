@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -36,8 +35,8 @@ class RESTOrganizationPartSyncState:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.rest_organization_current_sync_state import RESTOrganizationCurrentSyncState
-        from ..models.rest_organization_last_sync_state import RESTOrganizationLastSyncState
+        from ..models.rest_organization_current_sync_state import RESTOrganizationCurrentSyncState  # noqa: PLC0415
+        from ..models.rest_organization_last_sync_state import RESTOrganizationLastSyncState  # noqa: PLC0415
 
         last_successful_sync_time: None | str | Unset
         if isinstance(self.last_successful_sync_time, Unset):
@@ -77,8 +76,8 @@ class RESTOrganizationPartSyncState:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_organization_current_sync_state import RESTOrganizationCurrentSyncState
-        from ..models.rest_organization_last_sync_state import RESTOrganizationLastSyncState
+        from ..models.rest_organization_current_sync_state import RESTOrganizationCurrentSyncState  # noqa: PLC0415
+        from ..models.rest_organization_last_sync_state import RESTOrganizationLastSyncState  # noqa: PLC0415
 
         d = dict(src_dict)
 
@@ -90,7 +89,7 @@ class RESTOrganizationPartSyncState:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_successful_sync_time_type_0 = isoparse(data)
+                last_successful_sync_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_successful_sync_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

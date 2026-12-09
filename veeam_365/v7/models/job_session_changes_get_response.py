@@ -83,8 +83,8 @@ class JobSessionChangesGetResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_job_session import RESTJobSession
-        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary
+        from ..models.rest_job_session import RESTJobSession  # noqa: PLC0415
+        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary  # noqa: PLC0415
 
         d = dict(src_dict)
         next_change_token = d.pop("nextChangeToken")

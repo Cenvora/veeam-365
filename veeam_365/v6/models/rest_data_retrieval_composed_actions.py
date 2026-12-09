@@ -15,11 +15,10 @@ T = TypeVar("T", bound="RESTDataRetrievalComposedActions")
 
 @_attrs_define
 class RESTDataRetrievalComposedActions:
-    """ """
-
     additional_properties: dict[str, RESTAction] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+
         field_dict: dict[str, Any] = {}
         for prop_name, prop in self.additional_properties.items():
             field_dict[prop_name] = prop.to_dict()
@@ -28,7 +27,7 @@ class RESTDataRetrievalComposedActions:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_action import RESTAction
+        from ..models.rest_action import RESTAction  # noqa: PLC0415
 
         d = dict(src_dict)
         rest_data_retrieval_composed_actions = cls()

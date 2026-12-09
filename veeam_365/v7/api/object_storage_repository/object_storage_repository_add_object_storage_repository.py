@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.rest_exception_info import RESTExceptionInfo
@@ -29,7 +29,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> RESTExceptionInfo | RESTObjectStorageRepositoryComposed:
     if response.status_code == 200:
         response_200 = RESTObjectStorageRepositoryComposed.from_dict(response.json())
@@ -42,7 +42,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[RESTExceptionInfo | RESTObjectStorageRepositoryComposed]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -57,10 +57,10 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: RESTObjectStorageRepositoryComposed,
 ) -> Response[RESTExceptionInfo | RESTObjectStorageRepositoryComposed]:
-    r"""Add Object Storage
+    """Add Object Storage
 
      Adds a new object storage to the Veeam Backup for Microsoft 365 backup infrastructure. <div
-    class=\"note\"><strong>NOTE</strong>  </br> If an object storage uses a self-signed SSL certificate,
+    class="note"><strong>NOTE</strong>  </br> If an object storage uses a self-signed SSL certificate,
     you must add this certificate to the trusted root of the server that runs Veeam Backup for Microsoft
     365 REST API service. Otherwise, this method will not work. </div>
 
@@ -69,7 +69,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTExceptionInfo | RESTObjectStorageRepositoryComposed]
@@ -91,10 +91,10 @@ def sync(
     client: AuthenticatedClient | Client,
     body: RESTObjectStorageRepositoryComposed,
 ) -> RESTExceptionInfo | RESTObjectStorageRepositoryComposed | None:
-    r"""Add Object Storage
+    """Add Object Storage
 
      Adds a new object storage to the Veeam Backup for Microsoft 365 backup infrastructure. <div
-    class=\"note\"><strong>NOTE</strong>  </br> If an object storage uses a self-signed SSL certificate,
+    class="note"><strong>NOTE</strong>  </br> If an object storage uses a self-signed SSL certificate,
     you must add this certificate to the trusted root of the server that runs Veeam Backup for Microsoft
     365 REST API service. Otherwise, this method will not work. </div>
 
@@ -103,7 +103,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTExceptionInfo | RESTObjectStorageRepositoryComposed
@@ -120,10 +120,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: RESTObjectStorageRepositoryComposed,
 ) -> Response[RESTExceptionInfo | RESTObjectStorageRepositoryComposed]:
-    r"""Add Object Storage
+    """Add Object Storage
 
      Adds a new object storage to the Veeam Backup for Microsoft 365 backup infrastructure. <div
-    class=\"note\"><strong>NOTE</strong>  </br> If an object storage uses a self-signed SSL certificate,
+    class="note"><strong>NOTE</strong>  </br> If an object storage uses a self-signed SSL certificate,
     you must add this certificate to the trusted root of the server that runs Veeam Backup for Microsoft
     365 REST API service. Otherwise, this method will not work. </div>
 
@@ -132,7 +132,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTExceptionInfo | RESTObjectStorageRepositoryComposed]
@@ -152,10 +152,10 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: RESTObjectStorageRepositoryComposed,
 ) -> RESTExceptionInfo | RESTObjectStorageRepositoryComposed | None:
-    r"""Add Object Storage
+    """Add Object Storage
 
      Adds a new object storage to the Veeam Backup for Microsoft 365 backup infrastructure. <div
-    class=\"note\"><strong>NOTE</strong>  </br> If an object storage uses a self-signed SSL certificate,
+    class="note"><strong>NOTE</strong>  </br> If an object storage uses a self-signed SSL certificate,
     you must add this certificate to the trusted root of the server that runs Veeam Backup for Microsoft
     365 REST API service. Otherwise, this method will not work. </div>
 
@@ -164,7 +164,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTExceptionInfo | RESTObjectStorageRepositoryComposed

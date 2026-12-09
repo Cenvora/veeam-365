@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_teams_file_file_type import RESTTeamsFileFileType
 from ..types import UNSET, Unset
@@ -111,7 +110,7 @@ class RESTTeamsFile:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_teams_file_links import RESTTeamsFileLinks
+        from ..models.rest_teams_file_links import RESTTeamsFileLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -131,7 +130,7 @@ class RESTTeamsFile:
         if isinstance(_modified, Unset):
             modified = UNSET
         else:
-            modified = isoparse(_modified)
+            modified = datetime.datetime.fromisoformat(_modified)
 
         modified_by = d.pop("modifiedBy", UNSET)
 

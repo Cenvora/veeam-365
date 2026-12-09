@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_licensed_user_license_state import RESTLicensedUserLicenseState
 from ..types import UNSET, Unset
@@ -103,7 +102,7 @@ class RESTLicensedUser:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary
+        from ..models.rest_link_hal_dictionary import RESTLinkHALDictionary  # noqa: PLC0415
 
         d = dict(src_dict)
         id = d.pop("id", UNSET)
@@ -117,7 +116,7 @@ class RESTLicensedUser:
         if isinstance(_last_backup_date, Unset):
             last_backup_date = UNSET
         else:
-            last_backup_date = isoparse(_last_backup_date)
+            last_backup_date = datetime.datetime.fromisoformat(_last_backup_date)
 
         _license_state = d.pop("licenseState", UNSET)
         license_state: RESTLicensedUserLicenseState | Unset

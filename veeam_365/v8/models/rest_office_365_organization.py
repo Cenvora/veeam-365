@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_organization_region import RestOrganizationRegion
 from ..models.rest_organization_type import RestOrganizationType
@@ -86,7 +85,7 @@ class RestOffice365Organization:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.rest_office_365_connection_settings_type_0 import RESTOffice365ConnectionSettingsType0
+        from ..models.rest_office_365_connection_settings_type_0 import RESTOffice365ConnectionSettingsType0  # noqa: PLC0415
 
         is_teams_online: bool | None | Unset
         if isinstance(self.is_teams_online, Unset):
@@ -264,9 +263,9 @@ class RestOffice365Organization:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_office_365_connection_settings_type_0 import RESTOffice365ConnectionSettingsType0
-        from ..models.rest_office_365_organization_actions import RestOffice365OrganizationActions
-        from ..models.rest_office_365_organization_links import RestOffice365OrganizationLinks
+        from ..models.rest_office_365_connection_settings_type_0 import RESTOffice365ConnectionSettingsType0  # noqa: PLC0415
+        from ..models.rest_office_365_organization_actions import RestOffice365OrganizationActions  # noqa: PLC0415
+        from ..models.rest_office_365_organization_links import RestOffice365OrganizationLinks  # noqa: PLC0415
 
         d = dict(src_dict)
 
@@ -425,7 +424,7 @@ class RestOffice365Organization:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                first_backuptime_type_0 = isoparse(data)
+                first_backuptime_type_0 = datetime.datetime.fromisoformat(data)
 
                 return first_backuptime_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -442,7 +441,7 @@ class RestOffice365Organization:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_backuptime_type_0 = isoparse(data)
+                last_backuptime_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_backuptime_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

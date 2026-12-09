@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -87,7 +86,7 @@ class RESTExportOptions:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_teams_post import RESTTeamsPost
+        from ..models.rest_teams_post import RESTTeamsPost  # noqa: PLC0415
 
         d = dict(src_dict)
         _posts = d.pop("posts", UNSET)
@@ -109,7 +108,7 @@ class RESTExportOptions:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                from_type_0 = isoparse(data)
+                from_type_0 = datetime.datetime.fromisoformat(data)
 
                 return from_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -126,7 +125,7 @@ class RESTExportOptions:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                to_type_0 = isoparse(data)
+                to_type_0 = datetime.datetime.fromisoformat(data)
 
                 return to_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

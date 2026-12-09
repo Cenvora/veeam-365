@@ -53,7 +53,7 @@ class RESTBackupApplicationFromClient:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_application import RESTApplication
+        from ..models.rest_application import RESTApplication  # noqa: PLC0415
 
         d = dict(src_dict)
         _application = d.pop("application", UNSET)

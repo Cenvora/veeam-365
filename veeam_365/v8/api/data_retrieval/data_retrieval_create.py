@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.rest_data_retrieval_composed import RESTDataRetrievalComposed
@@ -38,7 +38,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> RESTDataRetrievalComposed | RESTExceptionInfo:
     if response.status_code == 201:
         response_201 = RESTDataRetrievalComposed.from_dict(response.json())
@@ -51,7 +51,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[RESTDataRetrievalComposed | RESTExceptionInfo]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -67,9 +67,9 @@ def sync_detailed(
     body: RESTDataRetrievalFromClient,
     force: bool | Unset = False,
 ) -> Response[RESTDataRetrievalComposed | RESTExceptionInfo]:
-    r"""Create Data Retrieval Job
+    """Create Data Retrieval Job
 
-     Creates a retrieval job. <div class=\"note\"><strong>NOTE</strong> </br> You must create individual
+     Creates a retrieval job. <div class="note"><strong>NOTE</strong> </br> You must create individual
     retrieval jobs for different types of objects whose backed-up data you want to retrieve. </div>
 
     Args:
@@ -78,7 +78,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTDataRetrievalComposed | RESTExceptionInfo]
@@ -102,9 +102,9 @@ def sync(
     body: RESTDataRetrievalFromClient,
     force: bool | Unset = False,
 ) -> RESTDataRetrievalComposed | RESTExceptionInfo | None:
-    r"""Create Data Retrieval Job
+    """Create Data Retrieval Job
 
-     Creates a retrieval job. <div class=\"note\"><strong>NOTE</strong> </br> You must create individual
+     Creates a retrieval job. <div class="note"><strong>NOTE</strong> </br> You must create individual
     retrieval jobs for different types of objects whose backed-up data you want to retrieve. </div>
 
     Args:
@@ -113,7 +113,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTDataRetrievalComposed | RESTExceptionInfo
@@ -132,9 +132,9 @@ async def asyncio_detailed(
     body: RESTDataRetrievalFromClient,
     force: bool | Unset = False,
 ) -> Response[RESTDataRetrievalComposed | RESTExceptionInfo]:
-    r"""Create Data Retrieval Job
+    """Create Data Retrieval Job
 
-     Creates a retrieval job. <div class=\"note\"><strong>NOTE</strong> </br> You must create individual
+     Creates a retrieval job. <div class="note"><strong>NOTE</strong> </br> You must create individual
     retrieval jobs for different types of objects whose backed-up data you want to retrieve. </div>
 
     Args:
@@ -143,7 +143,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTDataRetrievalComposed | RESTExceptionInfo]
@@ -165,9 +165,9 @@ async def asyncio(
     body: RESTDataRetrievalFromClient,
     force: bool | Unset = False,
 ) -> RESTDataRetrievalComposed | RESTExceptionInfo | None:
-    r"""Create Data Retrieval Job
+    """Create Data Retrieval Job
 
-     Creates a retrieval job. <div class=\"note\"><strong>NOTE</strong> </br> You must create individual
+     Creates a retrieval job. <div class="note"><strong>NOTE</strong> </br> You must create individual
     retrieval jobs for different types of objects whose backed-up data you want to retrieve. </div>
 
     Args:
@@ -176,7 +176,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTDataRetrievalComposed | RESTExceptionInfo

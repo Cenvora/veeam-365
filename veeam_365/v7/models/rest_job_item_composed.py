@@ -93,7 +93,7 @@ class RESTJobItemComposed:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.rest_job_item_composed_links_type_0 import RESTJobItemComposedLinksType0
+        from ..models.rest_job_item_composed_links_type_0 import RESTJobItemComposedLinksType0  # noqa: PLC0415
 
         type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
@@ -261,11 +261,11 @@ class RESTJobItemComposed:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_group import RESTGroup
-        from ..models.rest_job_item_composed_links_type_0 import RESTJobItemComposedLinksType0
-        from ..models.rest_job_site import RESTJobSite
-        from ..models.rest_team import RESTTeam
-        from ..models.rest_user import RESTUser
+        from ..models.rest_group import RESTGroup  # noqa: PLC0415
+        from ..models.rest_job_item_composed_links_type_0 import RESTJobItemComposedLinksType0  # noqa: PLC0415
+        from ..models.rest_job_site import RESTJobSite  # noqa: PLC0415
+        from ..models.rest_team import RESTTeam  # noqa: PLC0415
+        from ..models.rest_user import RESTUser  # noqa: PLC0415
 
         d = dict(src_dict)
         _type_ = d.pop("type", UNSET)

@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTBackupRepositoryMaintenanceSessionStatus(str, Enum):
+class RESTBackupRepositoryMaintenanceSessionStatus(StrEnum):
     CANCELED = "Canceled"
     CANCELING = "Canceling"
     FAILED = "Failed"

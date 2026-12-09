@@ -43,7 +43,7 @@ class RESTSaveAttachmentsOptions:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_share_point_attachment import RESTSharePointAttachment
+        from ..models.rest_share_point_attachment import RESTSharePointAttachment  # noqa: PLC0415
 
         d = dict(src_dict)
         _attachments = d.pop("attachments", UNSET)

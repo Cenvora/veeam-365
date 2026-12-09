@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -86,8 +85,8 @@ class RESTStickyNoteItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_sticky_note_item_actions import RESTStickyNoteItemActions
-        from ..models.rest_sticky_note_item_links import RESTStickyNoteItemLinks
+        from ..models.rest_sticky_note_item_actions import RESTStickyNoteItemActions  # noqa: PLC0415
+        from ..models.rest_sticky_note_item_links import RESTStickyNoteItemLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _mailbox_id = d.pop("mailboxId", UNSET)
@@ -104,7 +103,7 @@ class RESTStickyNoteItem:
         if isinstance(_date, Unset):
             date = UNSET
         else:
-            date = isoparse(_date)
+            date = datetime.datetime.fromisoformat(_date)
 
         item_class = d.pop("itemClass", UNSET)
 

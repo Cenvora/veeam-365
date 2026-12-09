@@ -6,7 +6,6 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="OAuthTokenResponse")
 
@@ -79,9 +78,9 @@ class OAuthTokenResponse:
 
         user_name = d.pop("userName")
 
-        issued = isoparse(d.pop(".issued"))
+        issued = datetime.datetime.fromisoformat(d.pop(".issued"))
 
-        expires = isoparse(d.pop(".expires"))
+        expires = datetime.datetime.fromisoformat(d.pop(".expires"))
 
         o_auth_token_response = cls(
             access_token=access_token,

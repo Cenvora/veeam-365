@@ -17,13 +17,13 @@ T = TypeVar("T", bound="RESTRestoreSessionStatistics")
 
 @_attrs_define
 class RESTRestoreSessionStatistics:
-    r"""
+    """
     Attributes:
         total_items_count (int): Total number of items in the backup.
         restored_items_count (int): Number of items restored from the backup.
         failed_items_count (int): Number of items for which the restore operation failed.
         skipped_items_count (int): Number of items that were skipped during the restore operation.
-        items (list[RESTItemRestoreDetailsComposed]): \[If available\] Statistics for each item processed during the
+        items (list[RESTItemRestoreDetailsComposed]): \\[If available\\] Statistics for each item processed during the
             restore operation.
         warnings (list[str] | Unset): Array of warnings that appeared during the restore operation.
         errors (list[str] | Unset): Array of errors that occurred during the restore operation.
@@ -80,7 +80,7 @@ class RESTRestoreSessionStatistics:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_item_restore_details_composed import RESTItemRestoreDetailsComposed
+        from ..models.rest_item_restore_details_composed import RESTItemRestoreDetailsComposed  # noqa: PLC0415
 
         d = dict(src_dict)
         total_items_count = d.pop("totalItemsCount")

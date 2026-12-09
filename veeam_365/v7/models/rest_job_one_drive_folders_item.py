@@ -46,7 +46,7 @@ class RESTJobOneDriveFoldersItem:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.rest_job_one_drive_folders_item_links_type_0 import RESTJobOneDriveFoldersItemLinksType0
+        from ..models.rest_job_one_drive_folders_item_links_type_0 import RESTJobOneDriveFoldersItemLinksType0  # noqa: PLC0415
 
         type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
@@ -86,7 +86,7 @@ class RESTJobOneDriveFoldersItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_job_one_drive_folders_item_links_type_0 import RESTJobOneDriveFoldersItemLinksType0
+        from ..models.rest_job_one_drive_folders_item_links_type_0 import RESTJobOneDriveFoldersItemLinksType0  # noqa: PLC0415
 
         d = dict(src_dict)
         _type_ = d.pop("type", UNSET)

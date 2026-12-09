@@ -91,7 +91,7 @@ class RESTEditCopyJob:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_copy_job_schedule_policy import RESTCopyJobSchedulePolicy
+        from ..models.rest_copy_job_schedule_policy import RESTCopyJobSchedulePolicy  # noqa: PLC0415
 
         d = dict(src_dict)
 

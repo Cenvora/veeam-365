@@ -76,7 +76,7 @@ class RESTSharePointSendFoldersAsMsgOptions:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_share_point_folder import RESTSharePointFolder
+        from ..models.rest_share_point_folder import RESTSharePointFolder  # noqa: PLC0415
 
         d = dict(src_dict)
         skip_item_checks = d.pop("skipItemChecks", UNSET)

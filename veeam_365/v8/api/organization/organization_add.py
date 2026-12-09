@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.rest_exception_info import RESTExceptionInfo
@@ -29,7 +29,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> RESTExceptionInfo | RestOrganizationComposed:
     if response.status_code == 201:
         response_201 = RestOrganizationComposed.from_dict(response.json())
@@ -42,7 +42,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[RESTExceptionInfo | RestOrganizationComposed]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -57,14 +57,14 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: RestOrganizationComposed,
 ) -> Response[RESTExceptionInfo | RestOrganizationComposed]:
-    r"""Add Organization
+    """Add Organization
 
      Adds a Microsoft organization to the Veeam Backup for Microsoft 365 infrastructure.  <div
-    class=\"important\"><strong>IMPORTANT</strong> </br> Since [Microsoft deprecated basic
-    authentication and legacy authentication protocols](https://techcommunity.microsoft.com/t5/exchange-
-    team-blog/basic-authentication-deprecation-in-exchange-online-september/ba-p/3609437), adding
-    Microsoft organizations using these authentication methods will be deprecated in future versions of
-    Veeam Backup for Microsoft 365. Use the *modern app-only* authentication method to add new Microsoft
+    class="important"><strong>IMPORTANT</strong> </br> Since [Microsoft deprecated basic authentication
+    and legacy authentication protocols](https://techcommunity.microsoft.com/t5/exchange-team-
+    blog/basic-authentication-deprecation-in-exchange-online-september/ba-p/3609437), adding Microsoft
+    organizations using these authentication methods will be deprecated in future versions of Veeam
+    Backup for Microsoft 365. Use the *modern app-only* authentication method to add new Microsoft
     organizations to Veeam Backup for Microsoft 365. </div>
 
     Args:
@@ -72,7 +72,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTExceptionInfo | RestOrganizationComposed]
@@ -94,14 +94,14 @@ def sync(
     client: AuthenticatedClient | Client,
     body: RestOrganizationComposed,
 ) -> RESTExceptionInfo | RestOrganizationComposed | None:
-    r"""Add Organization
+    """Add Organization
 
      Adds a Microsoft organization to the Veeam Backup for Microsoft 365 infrastructure.  <div
-    class=\"important\"><strong>IMPORTANT</strong> </br> Since [Microsoft deprecated basic
-    authentication and legacy authentication protocols](https://techcommunity.microsoft.com/t5/exchange-
-    team-blog/basic-authentication-deprecation-in-exchange-online-september/ba-p/3609437), adding
-    Microsoft organizations using these authentication methods will be deprecated in future versions of
-    Veeam Backup for Microsoft 365. Use the *modern app-only* authentication method to add new Microsoft
+    class="important"><strong>IMPORTANT</strong> </br> Since [Microsoft deprecated basic authentication
+    and legacy authentication protocols](https://techcommunity.microsoft.com/t5/exchange-team-
+    blog/basic-authentication-deprecation-in-exchange-online-september/ba-p/3609437), adding Microsoft
+    organizations using these authentication methods will be deprecated in future versions of Veeam
+    Backup for Microsoft 365. Use the *modern app-only* authentication method to add new Microsoft
     organizations to Veeam Backup for Microsoft 365. </div>
 
     Args:
@@ -109,7 +109,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTExceptionInfo | RestOrganizationComposed
@@ -126,14 +126,14 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: RestOrganizationComposed,
 ) -> Response[RESTExceptionInfo | RestOrganizationComposed]:
-    r"""Add Organization
+    """Add Organization
 
      Adds a Microsoft organization to the Veeam Backup for Microsoft 365 infrastructure.  <div
-    class=\"important\"><strong>IMPORTANT</strong> </br> Since [Microsoft deprecated basic
-    authentication and legacy authentication protocols](https://techcommunity.microsoft.com/t5/exchange-
-    team-blog/basic-authentication-deprecation-in-exchange-online-september/ba-p/3609437), adding
-    Microsoft organizations using these authentication methods will be deprecated in future versions of
-    Veeam Backup for Microsoft 365. Use the *modern app-only* authentication method to add new Microsoft
+    class="important"><strong>IMPORTANT</strong> </br> Since [Microsoft deprecated basic authentication
+    and legacy authentication protocols](https://techcommunity.microsoft.com/t5/exchange-team-
+    blog/basic-authentication-deprecation-in-exchange-online-september/ba-p/3609437), adding Microsoft
+    organizations using these authentication methods will be deprecated in future versions of Veeam
+    Backup for Microsoft 365. Use the *modern app-only* authentication method to add new Microsoft
     organizations to Veeam Backup for Microsoft 365. </div>
 
     Args:
@@ -141,7 +141,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTExceptionInfo | RestOrganizationComposed]
@@ -161,14 +161,14 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: RestOrganizationComposed,
 ) -> RESTExceptionInfo | RestOrganizationComposed | None:
-    r"""Add Organization
+    """Add Organization
 
      Adds a Microsoft organization to the Veeam Backup for Microsoft 365 infrastructure.  <div
-    class=\"important\"><strong>IMPORTANT</strong> </br> Since [Microsoft deprecated basic
-    authentication and legacy authentication protocols](https://techcommunity.microsoft.com/t5/exchange-
-    team-blog/basic-authentication-deprecation-in-exchange-online-september/ba-p/3609437), adding
-    Microsoft organizations using these authentication methods will be deprecated in future versions of
-    Veeam Backup for Microsoft 365. Use the *modern app-only* authentication method to add new Microsoft
+    class="important"><strong>IMPORTANT</strong> </br> Since [Microsoft deprecated basic authentication
+    and legacy authentication protocols](https://techcommunity.microsoft.com/t5/exchange-team-
+    blog/basic-authentication-deprecation-in-exchange-online-september/ba-p/3609437), adding Microsoft
+    organizations using these authentication methods will be deprecated in future versions of Veeam
+    Backup for Microsoft 365. Use the *modern app-only* authentication method to add new Microsoft
     organizations to Veeam Backup for Microsoft 365. </div>
 
     Args:
@@ -176,7 +176,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTExceptionInfo | RestOrganizationComposed

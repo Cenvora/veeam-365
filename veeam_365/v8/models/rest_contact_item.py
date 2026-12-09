@@ -148,8 +148,8 @@ class RESTContactItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_contact_item_actions import RESTContactItemActions
-        from ..models.rest_contact_item_links import RESTContactItemLinks
+        from ..models.rest_contact_item_actions import RESTContactItemActions  # noqa: PLC0415
+        from ..models.rest_contact_item_links import RESTContactItemLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _mailbox_id = d.pop("mailboxId", UNSET)

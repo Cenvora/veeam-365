@@ -14,18 +14,19 @@ T = TypeVar("T", bound="TokenDataBody")
 
 @_attrs_define
 class TokenDataBody:
-    r"""
+    """
     Attributes:
         grant_type (TokenDataBodyGrantType): Specifies a grant type that will be used to authenticate a user.
-        username (str | Unset): \[Required if the `grant_type` property value is *password*\] Specifies a user name.
-        password (str | Unset): \[Required if the `grant_type` property value is *password*\] Specifies a user password.
-        refresh_token (str | Unset): \[Required if the `grant_type` property value is *refresh_token*\] Specifies a
+        username (str | Unset): \\[Required if the `grant_type` property value is *password*\\] Specifies a user name.
+        password (str | Unset): \\[Required if the `grant_type` property value is *password*\\] Specifies a user
+            password.
+        refresh_token (str | Unset): \\[Required if the `grant_type` property value is *refresh_token*\\] Specifies a
             refresh token.
-        client_id (str | Unset): \[Required if the `grant_type` property value is *urn:ietf:params:oauth:grant-type:jwt-
-            bearer* or *operator*\] Specifies either an application ID or combination of a user ID and tenant ID in the
-            following format: *userId.tenantId*.
-        assertion (str | Unset): \[Required if the `grant_type` property value is *urn:ietf:params:oauth:grant-type:jwt-
-            bearer* or *operator*\] Specifies an assertion.
+        client_id (str | Unset): \\[Required if the `grant_type` property value is *urn:ietf:params:oauth:grant-
+            type:jwt-bearer* or *operator*\\] Specifies either an application ID or combination of a user ID and tenant ID
+            in the following format: *userId.tenantId*.
+        assertion (str | Unset): \\[Required if the `grant_type` property value is *urn:ietf:params:oauth:grant-
+            type:jwt-bearer* or *operator*\\] Specifies an assertion.
         disable_antiforgery_token (bool | None | Unset): Defines whether an antiforgery token is not required for Veeam
             Backup for Microsoft 365 REST API authorization process. The antiforgery token is stored in web browser cookies
             and protects an access and refresh tokens during a web browser REST API session.

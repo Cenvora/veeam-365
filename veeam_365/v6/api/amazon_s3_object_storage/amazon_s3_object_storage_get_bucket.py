@@ -3,7 +3,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.amazon_s3_aws_region_type import AmazonS3AwsRegionType
@@ -18,6 +18,7 @@ def _get_kwargs(
     account_id: UUID,
     region_type: AmazonS3AwsRegionType,
 ) -> dict[str, Any]:
+
     params: dict[str, Any] = {}
 
     json_account_id = str(account_id)
@@ -40,7 +41,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> RESTAmazonBucketS3Aws | RESTExceptionInfo:
     if response.status_code == 200:
         response_200 = RESTAmazonBucketS3Aws.from_dict(response.json())
@@ -53,7 +54,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[RESTAmazonBucketS3Aws | RESTExceptionInfo]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -78,7 +79,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTAmazonBucketS3Aws | RESTExceptionInfo]
@@ -112,7 +113,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTAmazonBucketS3Aws | RESTExceptionInfo
@@ -141,7 +142,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[RESTAmazonBucketS3Aws | RESTExceptionInfo]
@@ -173,7 +174,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         RESTAmazonBucketS3Aws | RESTExceptionInfo

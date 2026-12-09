@@ -6,7 +6,6 @@ from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_organization_current_sync_state_status import RESTOrganizationCurrentSyncStateStatus
 from ..models.rest_organization_current_sync_state_type import RESTOrganizationCurrentSyncStateType
@@ -88,7 +87,7 @@ class RESTOrganizationCurrentSyncState:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                scheduled_time_type_0 = isoparse(data)
+                scheduled_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return scheduled_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -105,7 +104,7 @@ class RESTOrganizationCurrentSyncState:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                start_time_type_0 = isoparse(data)
+                start_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return start_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

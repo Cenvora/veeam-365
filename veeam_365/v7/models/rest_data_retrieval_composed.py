@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_amazon_s3_glacier_retrieval_policy import RESTAmazonS3GlacierRetrievalPolicy
 from ..models.rest_azure_archive_retrieval_policy import RESTAzureArchiveRetrievalPolicy
@@ -234,8 +233,8 @@ class RESTDataRetrievalComposed:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_data_retrieval_composed_actions import RESTDataRetrievalComposedActions
-        from ..models.rest_data_retrieval_composed_links import RESTDataRetrievalComposedLinks
+        from ..models.rest_data_retrieval_composed_actions import RESTDataRetrievalComposedActions  # noqa: PLC0415
+        from ..models.rest_data_retrieval_composed_links import RESTDataRetrievalComposedLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         name = d.pop("name", UNSET)
@@ -275,7 +274,7 @@ class RESTDataRetrievalComposed:
         if isinstance(_point_in_time, Unset):
             point_in_time = UNSET
         else:
-            point_in_time = isoparse(_point_in_time)
+            point_in_time = datetime.datetime.fromisoformat(_point_in_time)
 
         retrieved_restore_point_id = d.pop("retrievedRestorePointId", UNSET)
 
@@ -331,7 +330,7 @@ class RESTDataRetrievalComposed:
         if isinstance(_start_time, Unset):
             start_time = UNSET
         else:
-            start_time = isoparse(_start_time)
+            start_time = datetime.datetime.fromisoformat(_start_time)
 
         def _parse_expiration_time(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -341,7 +340,7 @@ class RESTDataRetrievalComposed:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                expiration_time_type_0 = isoparse(data)
+                expiration_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return expiration_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

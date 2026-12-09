@@ -190,11 +190,11 @@ class RESTAzureObjectStorageRepository:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_azure_archiver_appliance import RESTAzureArchiverAppliance
-        from ..models.rest_azure_container import RESTAzureContainer
-        from ..models.rest_azure_object_storage_repository_links import RESTAzureObjectStorageRepositoryLinks
-        from ..models.rest_azure_subscription import RESTAzureSubscription
-        from ..models.rest_service_account_info import RESTServiceAccountInfo
+        from ..models.rest_azure_archiver_appliance import RESTAzureArchiverAppliance  # noqa: PLC0415
+        from ..models.rest_azure_container import RESTAzureContainer  # noqa: PLC0415
+        from ..models.rest_azure_object_storage_repository_links import RESTAzureObjectStorageRepositoryLinks  # noqa: PLC0415
+        from ..models.rest_azure_subscription import RESTAzureSubscription  # noqa: PLC0415
+        from ..models.rest_service_account_info import RESTServiceAccountInfo  # noqa: PLC0415
 
         d = dict(src_dict)
         _azure_container = d.pop("azureContainer", UNSET)

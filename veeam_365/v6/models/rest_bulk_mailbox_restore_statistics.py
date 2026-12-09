@@ -64,8 +64,8 @@ class RESTBulkMailboxRestoreStatistics:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_common_restore_statistics import RESTCommonRestoreStatistics
-        from ..models.rest_exchange_mailbox import RESTExchangeMailbox
+        from ..models.rest_common_restore_statistics import RESTCommonRestoreStatistics  # noqa: PLC0415
+        from ..models.rest_exchange_mailbox import RESTExchangeMailbox  # noqa: PLC0415
 
         d = dict(src_dict)
         _mailbox = d.pop("mailbox", UNSET)

@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_exchange_item_importance import RESTExchangeItemImportance
 from ..types import UNSET, Unset
@@ -113,9 +112,9 @@ class RESTDiscussionItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_attachment import RESTAttachment
-        from ..models.rest_discussion_item_actions import RESTDiscussionItemActions
-        from ..models.rest_discussion_item_links import RESTDiscussionItemLinks
+        from ..models.rest_attachment import RESTAttachment  # noqa: PLC0415
+        from ..models.rest_discussion_item_actions import RESTDiscussionItemActions  # noqa: PLC0415
+        from ..models.rest_discussion_item_links import RESTDiscussionItemLinks  # noqa: PLC0415
 
         d = dict(src_dict)
         _mailbox_id = d.pop("mailboxId", UNSET)
@@ -134,7 +133,7 @@ class RESTDiscussionItem:
         if isinstance(_posted_on, Unset):
             posted_on = UNSET
         else:
-            posted_on = isoparse(_posted_on)
+            posted_on = datetime.datetime.fromisoformat(_posted_on)
 
         item_class = d.pop("itemClass", UNSET)
 

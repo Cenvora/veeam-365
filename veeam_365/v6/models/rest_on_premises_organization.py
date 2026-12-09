@@ -7,7 +7,6 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.rest_organization_type import RestOrganizationType
 from ..types import UNSET, Unset
@@ -157,10 +156,10 @@ class RestOnPremisesOrganization:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_exchange_settings import RESTExchangeSettings
-        from ..models.rest_on_premises_organization_actions import RestOnPremisesOrganizationActions
-        from ..models.rest_on_premises_organization_links import RestOnPremisesOrganizationLinks
-        from ..models.rest_sharepoint_settings import RESTSharepointSettings
+        from ..models.rest_exchange_settings import RESTExchangeSettings  # noqa: PLC0415
+        from ..models.rest_on_premises_organization_actions import RestOnPremisesOrganizationActions  # noqa: PLC0415
+        from ..models.rest_on_premises_organization_links import RestOnPremisesOrganizationLinks  # noqa: PLC0415
+        from ..models.rest_sharepoint_settings import RESTSharepointSettings  # noqa: PLC0415
 
         d = dict(src_dict)
         _type_ = d.pop("type", UNSET)
@@ -240,7 +239,7 @@ class RestOnPremisesOrganization:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                first_backuptime_type_0 = isoparse(data)
+                first_backuptime_type_0 = datetime.datetime.fromisoformat(data)
 
                 return first_backuptime_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -257,7 +256,7 @@ class RestOnPremisesOrganization:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_backuptime_type_0 = isoparse(data)
+                last_backuptime_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_backuptime_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

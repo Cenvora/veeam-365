@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTDataRetrievalSessionStatus(str, Enum):
+class RESTDataRetrievalSessionStatus(StrEnum):
     FAILED = "Failed"
     NOTCONFIGURED = "NotConfigured"
     RUNNING = "Running"

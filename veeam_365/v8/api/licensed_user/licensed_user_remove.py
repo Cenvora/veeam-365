@@ -2,7 +2,7 @@ from http import HTTPStatus
 from typing import Any, cast
 from urllib.parse import quote
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.rest_exception_info import RESTExceptionInfo
@@ -23,7 +23,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | RESTExceptionInfo:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | RESTExceptionInfo:
     if response.status_code == 204:
         response_204 = cast(Any, None)
         return response_204
@@ -34,7 +34,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | RESTExceptionInfo]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -49,13 +49,13 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | RESTExceptionInfo]:
-    r"""Revoke License from Users
+    """Revoke License from Users
 
      Removes information about a licensed user from Veeam Backup for Microsoft 365.
 
     When you remove information about a licensed user, Veeam Backup for Microsoft 365 revokes the
     license from this user. You can use a unit in the license to back up data of another user in your
-    Microsoft 365 organization. <div class=\"note\"><strong>NOTE</strong> </br> You cannot revoke a
+    Microsoft 365 organization. <div class="note"><strong>NOTE</strong> </br> You cannot revoke a
     license from a user if a backup repository contains data of this user. </div>
 
     Args:
@@ -63,7 +63,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | RESTExceptionInfo]
@@ -85,13 +85,13 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | RESTExceptionInfo | None:
-    r"""Revoke License from Users
+    """Revoke License from Users
 
      Removes information about a licensed user from Veeam Backup for Microsoft 365.
 
     When you remove information about a licensed user, Veeam Backup for Microsoft 365 revokes the
     license from this user. You can use a unit in the license to back up data of another user in your
-    Microsoft 365 organization. <div class=\"note\"><strong>NOTE</strong> </br> You cannot revoke a
+    Microsoft 365 organization. <div class="note"><strong>NOTE</strong> </br> You cannot revoke a
     license from a user if a backup repository contains data of this user. </div>
 
     Args:
@@ -99,7 +99,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | RESTExceptionInfo
@@ -116,13 +116,13 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | RESTExceptionInfo]:
-    r"""Revoke License from Users
+    """Revoke License from Users
 
      Removes information about a licensed user from Veeam Backup for Microsoft 365.
 
     When you remove information about a licensed user, Veeam Backup for Microsoft 365 revokes the
     license from this user. You can use a unit in the license to back up data of another user in your
-    Microsoft 365 organization. <div class=\"note\"><strong>NOTE</strong> </br> You cannot revoke a
+    Microsoft 365 organization. <div class="note"><strong>NOTE</strong> </br> You cannot revoke a
     license from a user if a backup repository contains data of this user. </div>
 
     Args:
@@ -130,7 +130,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | RESTExceptionInfo]
@@ -150,13 +150,13 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | RESTExceptionInfo | None:
-    r"""Revoke License from Users
+    """Revoke License from Users
 
      Removes information about a licensed user from Veeam Backup for Microsoft 365.
 
     When you remove information about a licensed user, Veeam Backup for Microsoft 365 revokes the
     license from this user. You can use a unit in the license to back up data of another user in your
-    Microsoft 365 organization. <div class=\"note\"><strong>NOTE</strong> </br> You cannot revoke a
+    Microsoft 365 organization. <div class="note"><strong>NOTE</strong> </br> You cannot revoke a
     license from a user if a backup repository contains data of this user. </div>
 
     Args:
@@ -164,7 +164,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | RESTExceptionInfo

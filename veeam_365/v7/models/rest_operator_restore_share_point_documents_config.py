@@ -124,7 +124,7 @@ class RESTOperatorRestoreSharePointDocumentsConfig:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rest_restore_share_point_document_config import RESTRestoreSharePointDocumentConfig
+        from ..models.rest_restore_share_point_document_config import RESTRestoreSharePointDocumentConfig  # noqa: PLC0415
 
         d = dict(src_dict)
         documents_restore_configs = []

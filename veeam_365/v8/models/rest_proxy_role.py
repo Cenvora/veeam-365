@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 from ..._lenient_enum import keep_unknown_value
 
 
-class RESTProxyRole(str, Enum):
+class RESTProxyRole(StrEnum):
     APPLIANCEPROCESSOR = "ApplianceProcessor"
     ORCHESTRATOR = "Orchestrator"
     PROCESSOR = "Processor"
