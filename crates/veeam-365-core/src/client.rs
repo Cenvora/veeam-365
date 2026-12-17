@@ -1,0 +1,518 @@
+use std::fmt;
+use std::time::{Duration, Instant};
+
+use reqwest::{Method, StatusCode};
+use serde::Deserialize;
+use serde_json::{Map, Value};
+use tokio::sync::Mutex;
+use url::Url;
+
+use crate::discovery::{build_http, parse_base, served_versions};
+use crate::generated::KNOWN_VERSIONS;
+use crate::operation::{BodyKind, Operation, ParamLocation, ResponseKind};
+use crate::{ApiVersion, Error, Result};
+
+/// Refresh the access token this long before VB365 says it expires.
+const EXPIRY_MARGIN: Duration = Duration::from_secs(60);
+/// Page size for [`Client::call_all`] when the caller sets none (the server allows 10,000).
+const DEFAULT_PAGE: u64 = 1000;
+
+/// How to reach and log in to one VB365 server.
+#[derive(Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Config {
+    /// e.g. `https://vb365.example.com:4443`
+    pub base_url: String,
+    pub username: String,
+    pub password: String,
+    /// `None` detects the newest version both sides speak.
+    #[serde(default)]
+    pub api_version: Option<String>,
+    /// Verify the server's TLS certificate (VB365 ships a self-signed one).
+    #[serde(default = "yes")]
+    pub verify_tls: bool,
+    /// Extra PEM CA certificate(s) to trust, e.g. the VB365 server's own.
+    #[serde(default)]
+    pub ca_pem: Option<String>,
+    /// Per-request timeout in seconds.
+    #[serde(default = "default_timeout")]
+    pub timeout_secs: f64,
+}
+
+fn yes() -> bool {
+    true
+}
+fn default_timeout() -> f64 {
+    30.0
+}
+
+impl fmt::Debug for Config {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Config")
+            .field("base_url", &self.base_url)
+            .field("username", &self.username)
+            .field("password", &"<redacted>")
+            .field("api_version", &self.api_version)
+            .field("verify_tls", &self.verify_tls)
+            .finish_non_exhaustive()
+    }
+}
+
+struct Token {
+    access: String,
+    refresh: Option<String>,
+    expires_at: Instant,
+}
+
+#[derive(Deserialize)]
+struct TokenResponse {
+    access_token: String,
+    #[serde(default)]
+    refresh_token: Option<String>,
+    #[serde(default)]
+    expires_in: Option<u64>,
+}
+
+/// An authenticated client bound to one server and one negotiated API version.
+///
+/// Cheap to share: wrap it in an `Arc` and call it from many tasks. Token refresh is
+/// serialised, so concurrent callers refresh once.
+pub struct Client {
+    http: reqwest::Client,
+    base: Url,
+    version: ApiVersion,
+    username: String,
+    password: String,
+    token: Mutex<Option<Token>>,
+}
+
+impl fmt::Debug for Client {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Client")
+            .field("base", &self.base.as_str())
+            .field("version", &self.version.to_string())
+            .finish_non_exhaustive()
+    }
+}
+
+impl Client {
+    /// Build the HTTP client, settle the API version and log in.
+    pub async fn connect(config: Config) -> Result<Self> {
+        let base = parse_base(&config.base_url)?;
+        let http = build_http(
+            config.verify_tls,
+            config.ca_pem.as_deref(),
+            config.timeout_secs,
+        )?;
+        let version = match config.api_version.as_deref() {
+            Some(v) => v.parse()?,
+            None => detect_version(&http, &base).await?,
+        };
+        let client = Self {
+            http,
+            base,
+            version,
+            username: config.username,
+            password: config.password,
+            token: Mutex::new(None),
+        };
+        client.access_token().await?;
+        Ok(client)
+    }
+
+    pub fn api_version(&self) -> ApiVersion {
+        self.version
+    }
+
+    /// Call one operation. `params` holds path and query parameters by wire name or
+    /// snake_case name; `body` is the JSON (or form) request body.
+    pub async fn call(
+        &self,
+        op: &str,
+        params: &Map<String, Value>,
+        body: Option<&Value>,
+    ) -> Result<Value> {
+        let op = Operation::find(op).ok_or_else(|| Error::UnknownOperation(op.to_string()))?;
+        let req = self.prepare(op, params, body)?;
+        let token = self.access_token().await?;
+        let resp = self.send(&req, &token).await?;
+        let resp = if resp.status() == StatusCode::UNAUTHORIZED {
+            // The token was revoked or the server restarted: refresh once and retry.
+            self.expire(&token).await;
+            let token = self.access_token().await?;
+            let resp = self.send(&req, &token).await?;
+            if resp.status() == StatusCode::UNAUTHORIZED {
+                // A token minted a moment ago was refused: not a credentials problem.
+                let message = match api_error(resp).await {
+                    Error::Api { message, .. } => message,
+                    other => other.to_string(),
+                };
+                return Err(Error::Session { message });
+            }
+            resp
+        } else {
+            resp
+        };
+        read_response(op, resp).await
+    }
+
+    /// Call a paginated operation and return every item of every page.
+    pub async fn call_all(&self, op_name: &str, params: &Map<String, Value>) -> Result<Vec<Value>> {
+        let op =
+            Operation::find(op_name).ok_or_else(|| Error::UnknownOperation(op_name.to_string()))?;
+        if !op.is_paginated() {
+            return Err(Error::Config(format!("{} is not paginated", op.id)));
+        }
+        let mut params = params.clone();
+        let page = params
+            .get("limit")
+            .and_then(Value::as_u64)
+            .unwrap_or(DEFAULT_PAGE)
+            .max(1);
+        params.insert("limit".into(), page.into());
+        let mut offset = params.get("offset").and_then(Value::as_u64).unwrap_or(0);
+        let mut items = Vec::new();
+        loop {
+            params.insert("offset".into(), offset.into());
+            let mut result = self.call(op.id, &params, None).await?;
+            let results = match result.get_mut("results").map(Value::take) {
+                Some(Value::Array(results)) => results,
+                _ => {
+                    return Err(Error::Unsupported(format!(
+                        "{} response has no results array",
+                        op.id
+                    )));
+                }
+            };
+            let got = results.len() as u64;
+            items.extend(results);
+            offset += got;
+            // Pages carry no total. A short page is the last one, measured against the
+            // limit the server echoes back, since it may cap ours.
+            let limit = result.get("limit").and_then(Value::as_u64).unwrap_or(page);
+            if got == 0 || got < limit {
+                return Ok(items);
+            }
+            // Later pages reuse the server's cached result set when it offers one.
+            if op.param("setId").is_some()
+                && let Some(set_id) = result.get("setId").filter(|v| v.is_string())
+            {
+                params.insert("setId".into(), set_id.clone());
+            }
+        }
+    }
+
+    /// Revoke the session on the server (API v7+; v6 has no logout, so the token is just
+    /// dropped). The client is unusable afterwards.
+    pub async fn logout(&self) -> Result<()> {
+        let token = self.token.lock().await.take();
+        if let Some(token) = token
+            && self.version >= ApiVersion::new(7)
+        {
+            let url = self.url("/token/logout")?;
+            let resp = self
+                .http
+                .post(url)
+                .bearer_auth(&token.access)
+                .send()
+                .await?;
+            if !resp.status().is_success() {
+                return Err(api_error(resp).await);
+            }
+        }
+        Ok(())
+    }
+
+    // ----------------------------------------------------------------- requests
+
+    fn prepare(
+        &self,
+        op: &'static Operation,
+        params: &Map<String, Value>,
+        body: Option<&Value>,
+    ) -> Result<Prepared> {
+        if !op.available_in(self.version) {
+            return Err(not_in_version(op.id.to_string(), op.since, self.version));
+        }
+        let mut path = op.path_for(self.version).to_string();
+        let mut query = Vec::new();
+        for (key, value) in params {
+            let p = op.param(key).ok_or_else(|| Error::UnknownParam {
+                op: op.id,
+                param: key.clone(),
+            })?;
+            if value.is_null() {
+                continue;
+            }
+            if !p.available_in(self.version) {
+                return Err(not_in_version(
+                    format!("{}({})", op.id, p.name),
+                    p.since,
+                    self.version,
+                ));
+            }
+            match p.location {
+                ParamLocation::Path => {
+                    let text = scalar(value).ok_or_else(|| {
+                        Error::Config(format!(
+                            "{}: path parameter {} must be a scalar",
+                            op.id, p.name
+                        ))
+                    })?;
+                    let encoded: String =
+                        url::form_urlencoded::byte_serialize(text.as_bytes()).collect();
+                    path = path.replace(&format!("{{{}}}", p.name), &encoded.replace('+', "%20"));
+                }
+                ParamLocation::Query => match value {
+                    Value::Array(items) => {
+                        for item in items {
+                            query.push((p.name, scalar(item).unwrap_or_else(|| item.to_string())));
+                        }
+                    }
+                    other => {
+                        query.push((p.name, scalar(other).unwrap_or_else(|| other.to_string())))
+                    }
+                },
+            }
+        }
+        if let Some(missing) = op.params.iter().find(|p| {
+            p.location == ParamLocation::Path && path.contains(&format!("{{{}}}", p.name))
+        }) {
+            return Err(Error::MissingArgument {
+                op: op.id,
+                what: format!("path parameter {}", missing.snake),
+            });
+        }
+        for p in op
+            .params
+            .iter()
+            .filter(|p| p.required && p.location == ParamLocation::Query)
+        {
+            if !query.iter().any(|(name, _)| *name == p.name) {
+                return Err(Error::MissingArgument {
+                    op: op.id,
+                    what: format!("query parameter {}", p.snake),
+                });
+            }
+        }
+        match (op.body, body) {
+            (BodyKind::Binary | BodyKind::Multipart, _) => {
+                return Err(Error::Unsupported(format!(
+                    "{} (binary/multipart request body)",
+                    op.id
+                )));
+            }
+            (BodyKind::None, Some(_)) => {
+                return Err(Error::Config(format!("{} takes no request body", op.id)));
+            }
+            (BodyKind::Json | BodyKind::Form, None) if op.body_required => {
+                return Err(Error::MissingArgument {
+                    op: op.id,
+                    what: "request body".into(),
+                });
+            }
+            _ => {}
+        }
+        if op.response == ResponseKind::Binary {
+            return Err(Error::Unsupported(format!("{} (binary response)", op.id)));
+        }
+        let method = Method::from_bytes(op.method.as_bytes())
+            .map_err(|_| Error::Unsupported(op.method.into()))?;
+        let mut url = self.url(&path)?;
+        if !query.is_empty() {
+            url.query_pairs_mut()
+                .extend_pairs(query.iter().map(|(k, v)| (*k, v.as_str())));
+        }
+        Ok(Prepared {
+            method,
+            url,
+            body_kind: op.body,
+            body: body.cloned(),
+        })
+    }
+
+    async fn send(&self, req: &Prepared, token: &str) -> Result<reqwest::Response> {
+        let mut builder = self
+            .http
+            .request(req.method.clone(), req.url.clone())
+            .bearer_auth(token);
+        builder = match (&req.body_kind, &req.body) {
+            (BodyKind::Json, Some(body)) => builder.json(body),
+            (BodyKind::Form, Some(body)) => builder.form(body),
+            _ => builder,
+        };
+        Ok(builder.send().await?)
+    }
+
+    /// `path` (as the operation table has it, e.g. `/Jobs`) under the negotiated `/vN`.
+    fn url(&self, path: &str) -> Result<Url> {
+        let mut url = self.base.clone();
+        url.set_path(&format!(
+            "{}{}{}",
+            self.base.path().trim_end_matches('/'),
+            self.version.prefix(),
+            path
+        ));
+        Ok(url)
+    }
+
+    // ----------------------------------------------------------------- auth
+
+    /// A valid access token, logging in or refreshing first if needed.
+    async fn access_token(&self) -> Result<String> {
+        let mut slot = self.token.lock().await;
+        if let Some(t) = slot.as_ref()
+            && Instant::now() + EXPIRY_MARGIN < t.expires_at
+        {
+            return Ok(t.access.clone());
+        }
+        let refreshed = match slot.as_ref().and_then(|t| t.refresh.clone()) {
+            Some(refresh) => match self
+                .grant(&[("grant_type", "refresh_token"), ("refresh_token", &refresh)])
+                .await
+            {
+                Ok(t) => Some(t),
+                // A rejected refresh token falls back to the password; anything else
+                // (network down) is the caller's error, not a reason to re-send the password.
+                Err(Error::Auth { .. }) => None,
+                Err(e) => return Err(e),
+            },
+            None => None,
+        };
+        let token = match refreshed {
+            Some(t) => t,
+            None => {
+                self.grant(&[
+                    ("grant_type", "password"),
+                    ("username", &self.username),
+                    ("password", &self.password),
+                ])
+                .await?
+            }
+        };
+        let access = token.access.clone();
+        *slot = Some(token);
+        Ok(access)
+    }
+
+    /// Mark `used` expired so the next caller refreshes, unless someone already has.
+    async fn expire(&self, used: &str) {
+        let mut slot = self.token.lock().await;
+        if let Some(t) = slot.as_mut()
+            && t.access == used
+        {
+            t.expires_at = Instant::now();
+        }
+    }
+
+    async fn grant(&self, form: &[(&str, &str)]) -> Result<Token> {
+        let mut form = form.to_vec();
+        if self.version >= ApiVersion::new(7) {
+            // Without this, v7+ also expects an antiforgery cookie/header pair on every
+            // call, which only a browser session needs.
+            form.push(("disable_antiforgery_token", "true"));
+        }
+        let resp = self
+            .http
+            .post(self.url("/token")?)
+            .form(&form)
+            .send()
+            .await?;
+        let status = resp.status();
+        // An overloaded or restarting server says nothing about the credentials.
+        if status.is_server_error() || status == StatusCode::TOO_MANY_REQUESTS {
+            return Err(api_error(resp).await);
+        }
+        if !status.is_success() {
+            let message = match api_error(resp).await {
+                Error::Api { message, .. } => message,
+                other => other.to_string(),
+            };
+            return Err(Error::Auth {
+                status: status.as_u16(),
+                message,
+            });
+        }
+        let t: TokenResponse = resp.json().await?;
+        Ok(Token {
+            access: t.access_token,
+            refresh: t.refresh_token,
+            expires_at: Instant::now() + Duration::from_secs(t.expires_in.unwrap_or(900)),
+        })
+    }
+}
+
+struct Prepared {
+    method: Method,
+    url: Url,
+    body_kind: BodyKind,
+    body: Option<Value>,
+}
+
+/// The newest version this build knows that the server also serves (see
+/// [`crate::discovery`] for how a version is probed).
+async fn detect_version(http: &reqwest::Client, base: &Url) -> Result<ApiVersion> {
+    let (served, error) = served_versions(http, base).await;
+    if let Some(v) = served.into_iter().max() {
+        return Ok(v);
+    }
+    Err(Error::VersionDetection(match error {
+        Some(e) => e.to_string(),
+        None => format!(
+            "server serves none of {}; set api_version explicitly",
+            KNOWN_VERSIONS
+                .iter()
+                .map(ToString::to_string)
+                .collect::<Vec<_>>()
+                .join(", ")
+        ),
+    }))
+}
+
+async fn read_response(op: &Operation, resp: reqwest::Response) -> Result<Value> {
+    if !resp.status().is_success() {
+        return Err(api_error(resp).await);
+    }
+    let bytes = resp.bytes().await?;
+    if bytes.is_empty() || op.response == ResponseKind::Empty {
+        return Ok(Value::Null);
+    }
+    Ok(serde_json::from_slice(&bytes)?)
+}
+
+async fn api_error(resp: reqwest::Response) -> Error {
+    let status = resp.status().as_u16();
+    let text = resp.text().await.unwrap_or_default();
+    let parsed: Option<Value> = serde_json::from_str(&text).ok();
+    let field = |k: &str| {
+        parsed
+            .as_ref()
+            .and_then(|v| v.get(k))
+            .and_then(Value::as_str)
+            .map(str::to_string)
+    };
+    Error::Api {
+        status,
+        code: field("errorCode").unwrap_or_default(),
+        message: field("message")
+            .or_else(|| field("error_description"))
+            .unwrap_or_else(|| text.chars().take(500).collect()),
+    }
+}
+
+fn not_in_version(what: String, since: ApiVersion, server: ApiVersion) -> Error {
+    Error::NotInVersion {
+        what,
+        since: since.to_string(),
+        server: server.to_string(),
+    }
+}
+
+fn scalar(v: &Value) -> Option<String> {
+    match v {
+        Value::String(s) => Some(s.clone()),
+        Value::Number(n) => Some(n.to_string()),
+        Value::Bool(b) => Some(b.to_string()),
+        _ => None,
+    }
+}

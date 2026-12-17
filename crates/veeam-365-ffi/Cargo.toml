@@ -1,0 +1,17 @@
+[package]
+name = "veeam-365-ffi"
+description = "C ABI for veeam-365-core, loaded by the Go binding without cgo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "veeam_365"
+crate-type = ["cdylib"]
+
+[dependencies]
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread"] }
+veeam-365-core = { path = "../veeam-365-core" }
