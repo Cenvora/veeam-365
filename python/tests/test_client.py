@@ -51,6 +51,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(401, {"message": "unauthorized"})  # served, but needs a token
         elif url.path == "/v8/Jobs/revoked":
             self._send(401, {"errorCode": "Unauthorized", "message": "session revoked"})
+        elif url.path == "/v8/Health":
+            self._send(503, {"status": "Unhealthy", "entries": {"db": {"status": "Unhealthy"}}})
         elif url.path == "/v8/Jobs":
             offset, limit = int(q.get("offset", 0)), min(int(q.get("limit", 200)), 2)  # server caps pages at 2
             self._send(200, {"offset": offset, "limit": limit, "results": JOBS[offset : offset + limit]})
@@ -82,6 +84,18 @@ async def connect(url: str, version: str = "v8") -> VeeamClient:
 def test_module_metadata():
     assert "v8" in veeam_365.KNOWN_VERSIONS
     assert "job_get_all" in dir(VeeamClient.__new__(VeeamClient))
+
+
+def test_supports_tracks_operation_and_parameter_versions():
+    assert veeam_365.supports("v8", "job_get", "limit")
+    assert not veeam_365.supports("v7", "job_get", "limit")
+    assert veeam_365.supports("v7", "Job_Get")
+    assert veeam_365.supports("v8", "job_session_get", "status")
+    assert not veeam_365.supports("v7", "job_session_get", "status")
+    assert not veeam_365.supports("v6", "health_get")
+    assert veeam_365.supports("v8", "job_start_action", "body")
+    assert not veeam_365.supports("v8", "job_enable_action", "body")
+    assert not veeam_365.supports("v8", "no_such_operation")
 
 
 async def test_snake_case_methods_and_positional_path_param(server):
@@ -122,6 +136,17 @@ async def test_api_error_carries_status_and_code(server):
     assert exc.value.status == 404
     assert exc.value.code == "ItemNotFound"
     assert "nope" in str(exc.value)
+    assert exc.value.message == "job nope not found"
+    assert exc.value.body == {"errorCode": "ItemNotFound", "message": "job nope not found"}
+
+
+async def test_api_error_keeps_json_body(server):
+    # /Health answers 503 with the full report; callers still need it.
+    vb365 = await connect(server)
+    with pytest.raises(ApiError) as exc:
+        await vb365.health_get()
+    assert exc.value.status == 503
+    assert exc.value.body == {"status": "Unhealthy", "entries": {"db": {"status": "Unhealthy"}}}
 
 
 async def test_param_newer_than_server_version(server):

@@ -250,6 +250,7 @@ async fn api_error_parsed() {
             status,
             code,
             message,
+            ..
         } => {
             assert_eq!(status, 404);
             assert_eq!(code, "ItemNotFound");

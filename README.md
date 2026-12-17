@@ -142,6 +142,15 @@ if endpoint:
 
 Detect once and store the result rather than detecting on every start. Otherwise a server upgrade would move you onto a newer API version without warning.
 
+To check before calling whether a version has an operation, or one of its parameters, use `supports`. It reads the specs compiled into the SDK and makes no request:
+
+```python
+from veeam_365 import supports
+
+supports("v7", "health_get")                   # False: /Health arrived in v8
+supports("v8", "job_session_get", "status")    # True
+```
+
 #### Call an API endpoint
 Every operation is a method named after its operation ID in snake_case. Path parameters can be positional, and everything else is a keyword argument. Results are plain JSON (`dict` or `list`), exactly as the server sends them.
 
@@ -181,7 +190,7 @@ The client handles authentication for you:
 | --- | --- | --- |
 | `veeam_365.AuthError` | The server refused the username or password. | Ask for new credentials. |
 | `veeam_365.SessionError` | The server rejected the session even after a fresh login. | Retry later; it isn't a credentials problem. |
-| `veeam_365.ApiError` | The server returned an error. `.status` holds the HTTP status and `.code` holds Veeam's `errorCode`. | Depends on the call. |
+| `veeam_365.ApiError` | The server returned an error. `.status` holds the HTTP status, `.code` Veeam's `errorCode`, `.message` the server's message, and `.body` the parsed JSON body, if any (`/Health` answers 503 with the full report). | Depends on the call. |
 | `veeam_365.NotInVersionError` | The operation or parameter needs a different API version than the server has. | Upgrade VB365 or skip the feature. |
 | `veeam_365.TransportError` | The server couldn't be reached, or the request timed out. | Treat as transient. |
 

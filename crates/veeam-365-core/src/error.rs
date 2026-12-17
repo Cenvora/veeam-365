@@ -29,6 +29,9 @@ pub enum Error {
         status: u16,
         code: String,
         message: String,
+        /// The response body as JSON, when it was JSON. Some endpoints send data with an
+        /// error status: `/Health` answers 503 with the health report.
+        body: Option<serde_json::Value>,
     },
     #[error("transport error: {0}")]
     Transport(#[from] reqwest::Error),

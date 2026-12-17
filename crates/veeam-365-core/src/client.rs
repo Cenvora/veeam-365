@@ -497,6 +497,7 @@ async fn api_error(resp: reqwest::Response) -> Error {
         message: field("message")
             .or_else(|| field("error_description"))
             .unwrap_or_else(|| text.chars().take(500).collect()),
+        body: parsed,
     }
 }
 

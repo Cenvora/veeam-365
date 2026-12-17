@@ -16,10 +16,23 @@ fn to_py(err: core::Error) -> PyErr {
             let errors = py.import("veeam_365.errors")?;
             let msg = err.to_string();
             let exc = match &err {
-                core::Error::Api { status, code, .. } => {
-                    errors
-                        .getattr("ApiError")?
-                        .call1((msg, *status, code.clone()))?
+                core::Error::Api {
+                    status,
+                    code,
+                    message,
+                    body,
+                } => {
+                    let body = match body {
+                        Some(v) => pythonize(py, v)?.unbind(),
+                        None => py.None(),
+                    };
+                    errors.getattr("ApiError")?.call1((
+                        msg,
+                        *status,
+                        code.clone(),
+                        message.clone(),
+                        body,
+                    ))?
                 }
                 core::Error::Auth { status, .. } => {
                     errors.getattr("AuthError")?.call1((msg, *status))?
@@ -185,6 +198,13 @@ fn operations(py: Python<'_>) -> PyResult<Bound<'_, PyList>> {
         d.set_item("positional", positional)?;
         let names: Vec<&str> = op.params.iter().map(|p| p.snake).collect();
         d.set_item("params", names)?;
+        // Parameters come and go between versions: name -> (first, last) version.
+        let versions = PyDict::new(py);
+        for p in op.params {
+            versions.set_item(p.snake, (p.since.to_string(), p.until.to_string()))?;
+        }
+        d.set_item("param_versions", versions)?;
+        d.set_item("body", !matches!(op.body, core::BodyKind::None))?;
         list.append(d)?;
     }
     Ok(list)

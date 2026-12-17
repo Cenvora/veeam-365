@@ -43,11 +43,39 @@ __all__ = [
     "VeeamError",
     "detect_api_version",
     "detect_rest_api",
+    "supports",
 ]
 __version__: str = _core.__version__
 
 KNOWN_VERSIONS: list[str] = _core.known_versions()
 _OPS: dict[str, dict[str, Any]] = {op["snake"]: op for op in _core.operations()}
+_BY_ID: dict[str, dict[str, Any]] = {op["id"]: op for op in _OPS.values()}
+
+
+def _version_key(version: str) -> int:
+    return int(version.removeprefix("v"))
+
+
+def supports(api_version: str, operation: str, parameter: str | None = None) -> bool:
+    """Whether ``api_version`` has ``operation`` and, if given, its ``parameter``.
+
+    Names are snake_case (``job_get``) or the operationId (``Job_Get``); ``parameter``
+    is a parameter's snake_case name or ``"body"`` for the request body. Useful to
+    check a feature before calling it: ``supports("v7", "job_get", "limit")`` is False.
+    """
+    op = _OPS.get(operation) or _BY_ID.get(operation)
+    if op is None:
+        return False
+    key = _version_key(api_version)
+    if not _version_key(op["since"]) <= key <= _version_key(op["until"]):
+        return False
+    if parameter is None:
+        return True
+    if parameter == "body":
+        return op["body"]
+    span = op["param_versions"].get(parameter.removesuffix("_"))
+    return span is not None and _version_key(span[0]) <= key <= _version_key(span[1])
+
 
 if TYPE_CHECKING:
     from typing_extensions import Self

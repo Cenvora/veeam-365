@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 
 class VeeamError(Exception):
     """Base class for every error the SDK raises."""
@@ -40,9 +42,23 @@ class SessionError(VeeamError, PermissionError):
 
 
 class ApiError(VeeamError):
-    """The server answered with an error status."""
+    """The server answered with an error status.
 
-    def __init__(self, message: str, status: int, code: str) -> None:
-        super().__init__(message)
+    ``message`` is the server's own message (``str(err)`` adds the status and code), and
+    ``body`` the decoded response body, or ``None`` when it was not JSON. Some endpoints send
+    data with an error status: ``/Health`` answers 503 with its health report.
+    """
+
+    def __init__(
+        self,
+        text: str,
+        status: int,
+        code: str,
+        message: str | None = None,
+        body: Any = None,
+    ) -> None:
+        super().__init__(text)
         self.status = status
         self.code = code
+        self.message = text if message is None else message
+        self.body = body
