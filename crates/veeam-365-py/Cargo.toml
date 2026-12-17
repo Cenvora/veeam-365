@@ -16,4 +16,4 @@ pyo3-async-runtimes = { version = "0.30.0", features = ["tokio-runtime"] }
 pythonize = "0.30.0"
 serde_json = "1.0.157"
 tokio = { version = "1.54.2", features = ["rt-multi-thread"] }
-veeam-365-core = { version = "1.0.0-beta.1", path = "../veeam-365-core" }
+veeam-365-core = { version = "1.0.0-beta.2", path = "../veeam-365-core" }

@@ -513,3 +513,87 @@ async fn logout_on_v6_only_drops_the_token() {
     client(&server, "v6").await.logout().await.unwrap();
     assert_eq!(server.received_requests().await.unwrap().len(), 1);
 }
+
+/// After a restart VB365 forgets refresh tokens and answers them with a 500.
+#[tokio::test]
+async fn refused_refresh_falls_back_to_the_password() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/v8/token"))
+        .and(body_string_contains("grant_type=password"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(token_body("t1", "r1")))
+        .up_to_n_times(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("POST"))
+        .and(path("/v8/token"))
+        .and(body_string_contains("grant_type=refresh_token"))
+        .respond_with(ResponseTemplate::new(500).set_body_json(json!({
+            "message": "Refresh token is not valid", "errorCode": null
+        })))
+        .expect(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("POST"))
+        .and(path("/v8/token"))
+        .and(body_string_contains("grant_type=password"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(token_body("t2", "r2")))
+        .expect(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("GET"))
+        .and(path("/v8/Jobs/j1"))
+        .and(header("authorization", "Bearer t1"))
+        .respond_with(ResponseTemplate::new(401))
+        .mount(&server)
+        .await;
+    Mock::given(method("GET"))
+        .and(path("/v8/Jobs/j1"))
+        .and(header("authorization", "Bearer t2"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({ "id": "j1" })))
+        .expect(2)
+        .mount(&server)
+        .await;
+
+    let client = client(&server, "v8").await;
+    for _ in 0..2 {
+        let job = client
+            .call("Job_GetById", &params(&[("jobId", json!("j1"))]), None)
+            .await
+            .unwrap();
+        assert_eq!(job["id"], json!("j1"));
+    }
+}
+
+/// A failed login must not be retried by every queued call: VB365 admits one
+/// `/token` call per second and answers the rest with 429.
+#[tokio::test]
+async fn failed_login_pauses_further_token_posts() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/v8/token"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(token_body("t1", "r1")))
+        .up_to_n_times(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("POST"))
+        .and(path("/v8/token"))
+        .respond_with(ResponseTemplate::new(503))
+        .expect(2)
+        .mount(&server)
+        .await;
+    Mock::given(method("GET"))
+        .and(path("/v8/Jobs/j1"))
+        .respond_with(ResponseTemplate::new(401))
+        .mount(&server)
+        .await;
+
+    let client = client(&server, "v8").await;
+    for _ in 0..5 {
+        let err = client
+            .call("Job_GetById", &params(&[("jobId", json!("j1"))]), None)
+            .await
+            .unwrap_err();
+        assert!(!matches!(err, veeam_365_core::Error::Auth { .. }), "{err}");
+    }
+}
