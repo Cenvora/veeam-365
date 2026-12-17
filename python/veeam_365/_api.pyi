@@ -385,10 +385,10 @@ class Api:
         """Get Backup Copy Job
 
         GET /CopyJobs/{id} (API v6+)"""
-    async def copy_job_start(self, id_: str) -> m.RESTJobSession:
+    async def copy_job_start(self, id_: str, *, body: m.RESTStartJobOptions | None = None) -> m.RESTJobSession:
         """Start Backup Copy Job
 
-        POST /CopyJobs/{id}/start (API v6+)"""
+        POST /CopyJobs/{id}/start (API v6+); body: API v6 only"""
     async def copy_job_stop(self, id_: str) -> None:
         """Stop Backup Copy Job
 
@@ -757,7 +757,7 @@ class Api:
     async def job_remove_selected_items(self, job_id: str, *, ids: str | None = None, body: list[str] | None = None) -> None:
         """Remove Backup Job Items
 
-        DELETE /Jobs/{jobId}/SelectedItems (API v6+)"""
+        DELETE /Jobs/{jobId}/SelectedItems (API v6+); body: API v8 only"""
     async def job_session_changes_get(self, *, job_type: m.RESTJobSessionType | None = None, limit: int | None = None, from_: str | None = None) -> m.JobSessionChanges_GetResponse:
         """Get Changes
 

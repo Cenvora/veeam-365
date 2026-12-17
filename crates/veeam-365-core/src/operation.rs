@@ -51,6 +51,9 @@ pub struct Operation {
     pub tag: &'static str,
     pub body: BodyKind,
     pub body_required: bool,
+    /// Versions that take the request body (most operations: all of them).
+    pub body_since: ApiVersion,
+    pub body_until: ApiVersion,
     pub response: ResponseKind,
     /// First API version that has this operation.
     pub since: ApiVersion,
@@ -91,6 +94,13 @@ impl Operation {
     pub fn available_in(&self, v: ApiVersion) -> bool {
         // A version newer than any spec we have keeps what the newest spec had.
         self.since <= v && (self.until >= v || self.until == ApiVersion::latest())
+    }
+
+    /// Whether version `v` takes a request body for this operation.
+    pub fn takes_body_in(&self, v: ApiVersion) -> bool {
+        self.body != BodyKind::None
+            && self.body_since <= v
+            && (self.body_until >= v || self.body_until == ApiVersion::latest())
     }
 
     pub fn is_paginated(&self) -> bool {

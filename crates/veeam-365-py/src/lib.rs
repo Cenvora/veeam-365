@@ -205,6 +205,10 @@ fn operations(py: Python<'_>) -> PyResult<Bound<'_, PyList>> {
         }
         d.set_item("param_versions", versions)?;
         d.set_item("body", !matches!(op.body, core::BodyKind::None))?;
+        d.set_item(
+            "body_versions",
+            (op.body_since.to_string(), op.body_until.to_string()),
+        )?;
         list.append(d)?;
     }
     Ok(list)

@@ -225,6 +225,57 @@ async fn missing_path_and_body() {
 }
 
 #[tokio::test]
+async fn body_follows_the_versions_that_take_it() {
+    // CopyJob_Start takes start options in v6 only.
+    let server = MockServer::start().await;
+    mount_token(&server, "v6", "t1").await;
+    Mock::given(method("POST"))
+        .and(path("/v6/CopyJobs/c1/start"))
+        .and(body_string_contains("\"full\":false"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({ "id": "s1" })))
+        .expect(1)
+        .mount(&server)
+        .await;
+    let v6c = client(&server, "v6").await;
+    let session = v6c
+        .call(
+            "CopyJob_Start",
+            &params(&[("id", json!("c1"))]),
+            Some(&json!({ "full": false })),
+        )
+        .await
+        .unwrap();
+    assert_eq!(session["id"], json!("s1"));
+
+    let server = MockServer::start().await;
+    mount_token(&server, "v8", "t1").await;
+    let v8c = client(&server, "v8").await;
+    let err = v8c
+        .call(
+            "CopyJob_Start",
+            &params(&[("id", json!("c1"))]),
+            Some(&json!({ "full": false })),
+        )
+        .await
+        .unwrap_err();
+    assert!(matches!(err, Error::Config(_)), "got {err:?}");
+
+    // Job_RemoveSelectedItems gained its body in v8.
+    let server = MockServer::start().await;
+    mount_token(&server, "v7", "t1").await;
+    let v7c = client(&server, "v7").await;
+    let err = v7c
+        .call(
+            "Job_RemoveSelectedItems",
+            &params(&[("jobId", json!("j1"))]),
+            Some(&json!([])),
+        )
+        .await
+        .unwrap_err();
+    assert!(matches!(err, Error::NotInVersion { .. }), "got {err:?}");
+}
+
+#[tokio::test]
 async fn api_error_parsed() {
     let server = MockServer::start().await;
     mount_token(&server, "v8", "t1").await;

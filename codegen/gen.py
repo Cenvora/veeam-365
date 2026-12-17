@@ -75,6 +75,10 @@ class Op:
     summary: str = ""
     params: dict[str, Param] = field(default_factory=dict)
     body_schema: dict | None = None  # JSON request body schema (newest spec)
+    # Versions that take the request body. Usually the operation's own span, but
+    # CopyJob_Start dropped its body after v6 and Job_RemoveSelectedItems gained one in v8.
+    body_since: tuple[int] | None = None
+    body_until: tuple[int] | None = None
     resp_schema: dict | None = None  # JSON 2xx response schema (newest spec)
     # Path per version, for the few operations VB365 moved between versions.
     paths: dict[tuple[int], str] = field(default_factory=dict)
@@ -186,10 +190,17 @@ def merge(spec_files: list[Path]) -> tuple[dict[str, Op], list[tuple[int]]]:
                 # Newest spec wins for the shape; the version range spans all of them.
                 cur.method, cur.path = method.upper(), path
                 cur.paths[v] = path
-                cur.body, cur.body_required = body_kind(body.get("content", {})), bool(body.get("required"))
+                kind = body_kind(body.get("content", {}))
+                if kind != "none":
+                    cur.body, cur.body_required = kind, bool(body.get("required"))
+                    cur.body_since = cur.body_since or v
+                    cur.body_until = v
+                elif cur.body_until is None:
+                    cur.body = "none"  # no version with a body yet
                 cur.response = response_kind(o.get("responses", {}))
                 cur.summary = (o.get("summary") or "").strip()
-                cur.body_schema = json_schema(body.get("content")) if cur.body == "json" else None
+                if kind == "json":
+                    cur.body_schema = json_schema(body.get("content"))
                 cur.resp_schema = response_schema(o.get("responses", {}))
                 cur.until = v
                 for p in shared + o.get("parameters", []):
@@ -213,6 +224,11 @@ def merge(spec_files: list[Path]) -> tuple[dict[str, Op], list[tuple[int]]]:
         for p in op.params.values():
             if p.until != op.until:
                 p.required = False
+        # Likewise a body only some versions take is optional; the core refuses it elsewhere.
+        if op.body_since is None:
+            op.body_since, op.body_until = op.since, op.until
+        elif (op.body_since, op.body_until) != (op.since, op.until):
+            op.body_required = False
     return ops, versions
 
 
@@ -255,7 +271,8 @@ def gen_rust(ops: dict[str, Op], versions: list) -> str:
         legacy = ", ".join("(%s, %s)" % (rust_ver(v), rust_str(p)) for v, p in op.legacy_paths())
         out.append(
             "    Operation { id: %s, snake: %s, method: %s, path: %s, legacy_paths: &[%s], tag: %s, "
-            "body: BodyKind::%s, body_required: %s, response: ResponseKind::%s, since: %s, until: %s, "
+            "body: BodyKind::%s, body_required: %s, body_since: %s, body_until: %s, "
+            "response: ResponseKind::%s, since: %s, until: %s, "
             "params: &[%s] },"
             % (
                 rust_str(op.op_id),
@@ -266,6 +283,8 @@ def gen_rust(ops: dict[str, Op], versions: list) -> str:
                 rust_str(op.tag),
                 op.body.capitalize(),
                 str(op.body_required).lower(),
+                rust_ver(op.body_since or op.since),
+                rust_ver(op.body_until or op.until),
                 op.response.capitalize(),
                 rust_ver(op.since),
                 rust_ver(op.until),
@@ -538,6 +557,11 @@ def gen_pyi(ops: dict[str, Op], versions: list, em: ModelEmitter) -> str:
             "" if op.until == versions[-1] else f", removed after {version_str(op.until)}"
         )
         doc = f"{op.method} {op.path} ({avail})"
+        if op.body != "none" and (op.body_since, op.body_until) != (op.since, op.until):
+            span = version_str(op.body_since or op.since)
+            if op.body_until != op.body_since:
+                span += f"-{version_str(op.body_until or op.until)}"
+            doc += f"; body: API {span} only"
         for last, old in op.legacy_paths():
             doc += f"\n        {op.method} {old} up to {version_str(last)}"
         if op.summary:

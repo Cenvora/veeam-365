@@ -72,7 +72,8 @@ def supports(api_version: str, operation: str, parameter: str | None = None) -> 
     if parameter is None:
         return True
     if parameter == "body":
-        return op["body"]
+        first, last = op["body_versions"]
+        return op["body"] and _version_key(first) <= key <= _version_key(last)
     span = op["param_versions"].get(parameter.removesuffix("_"))
     return span is not None and _version_key(span[0]) <= key <= _version_key(span[1])
 

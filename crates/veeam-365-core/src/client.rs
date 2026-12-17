@@ -305,7 +305,22 @@ impl Client {
             (BodyKind::None, Some(_)) => {
                 return Err(Error::Config(format!("{} takes no request body", op.id)));
             }
-            (BodyKind::Json | BodyKind::Form, None) if op.body_required => {
+            (_, Some(_)) if !op.takes_body_in(self.version) => {
+                if self.version < op.body_since {
+                    return Err(not_in_version(
+                        format!("{}(body)", op.id),
+                        op.body_since,
+                        self.version,
+                    ));
+                }
+                return Err(Error::Config(format!(
+                    "{} takes no request body after API {}; this server speaks {}",
+                    op.id, op.body_until, self.version
+                )));
+            }
+            (BodyKind::Json | BodyKind::Form, None)
+                if op.body_required && op.takes_body_in(self.version) =>
+            {
                 return Err(Error::MissingArgument {
                     op: op.id,
                     what: "request body".into(),

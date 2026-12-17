@@ -93,6 +93,15 @@ def test_supports_tracks_operation_and_parameter_versions():
     assert veeam_365.supports("v8", "job_session_get", "status")
     assert not veeam_365.supports("v7", "job_session_get", "status")
     assert not veeam_365.supports("v6", "health_get")
+
+
+def test_supports_tracks_which_versions_take_a_body():
+    assert veeam_365.supports("v6", "copy_job_start", "body")
+    assert not veeam_365.supports("v8", "copy_job_start", "body")
+    assert not veeam_365.supports("v7", "job_remove_selected_items", "body")
+    assert veeam_365.supports("v8", "job_remove_selected_items", "body")
+    assert all(veeam_365.supports(v, "job_start_action", "body") for v in ("v6", "v7", "v8"))
+    assert not veeam_365.supports("v8", "job_stop_action", "body")
     assert veeam_365.supports("v8", "job_start_action", "body")
     assert not veeam_365.supports("v8", "job_enable_action", "body")
     assert not veeam_365.supports("v8", "no_such_operation")

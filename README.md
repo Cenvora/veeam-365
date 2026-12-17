@@ -147,8 +147,8 @@ To check before calling whether a version has an operation, or one of its parame
 ```python
 from veeam_365 import supports
 
-supports("v7", "health_get")                   # False: /Health arrived in v8
-supports("v8", "job_session_get", "status")    # True
+supports("v7", "health_get")  # False: /Health arrived in v8
+supports("v8", "job_session_get", "status")  # True
 ```
 
 #### Call an API endpoint
