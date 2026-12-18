@@ -45,11 +45,12 @@ async def make():
             return len(r.results)
 
         return vc, jobs
-    vc = await VeeamClient.connect(BASE, "u", "p", api_version=VER, verify_tls=False)
+    vc = VeeamClient(BASE, "u", "p", VER, verify_ssl=False)
+    await vc.connect()
 
     async def jobs():
-        r = await vc.job_get(limit=200, offset=0)
-        return len(r["results"])
+        r = await vc.job_get(limit=200, offset=0)  # models.PageOfRESTJob
+        return len(r.results)
 
     return vc, jobs
 

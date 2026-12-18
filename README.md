@@ -16,7 +16,7 @@ One Rust core with Python and Go wrappers for the Veeam Backup for Microsoft 365
 This project is an independent, open source client for the Veeam Backup for Microsoft 365 <a href="https://helpcenter.veeam.com/references/vbo365/8/rest/tag/SectionAbout">REST API</a>. It is not affiliated with, endorsed by, or sponsored by Veeam Software.
 <!-- Summary -->
 
-> **1.0.** This repository replaces [veeam-365-python](https://github.com/Cenvora/veeam-365-python) and the separate Go SDK. The PyPI package keeps the name `veeam-365`; pin `veeam-365<1` to stay on the 0.x code. [DESIGN.md](DESIGN.md) explains why, and what changes in 1.0.
+> **1.1.** This repository replaces [veeam-365-python](https://github.com/Cenvora/veeam-365-python) and the separate Go SDK. The PyPI package keeps the name `veeam-365`, and 1.1 keeps the 0.x models and imports. Release 1.0.0 and its betas, which returned plain dicts, are withdrawn. [DESIGN.md](DESIGN.md) explains the design and lists what changed from 0.x.
 
 ## Why one core
 
@@ -85,23 +85,26 @@ maturin develop            # builds the Rust core and installs the Python packag
 ### Python
 
 #### Create a client and connect
+The client keeps the 0.x API: build it, then `connect()` (or let the first call connect).
+
 ```python
 import asyncio
 from veeam_365 import VeeamClient
 
 
 async def main():
-    vb365 = await VeeamClient.connect(
+    vb365 = VeeamClient(
         "https://vb365.example.com:4443",
         "administrator",
         "SuperSecretPassword",
-        verify_tls=False,  # VB365 ships a self-signed certificate
+        verify_ssl=False,  # VB365 ships a self-signed certificate
     )
+    await vb365.connect()
     print(vb365.api_version)  # negotiated, e.g. "v8"
 
     # use the client...
 
-    await vb365.logout()
+    await vb365.close()
 
 
 asyncio.run(main())
@@ -110,13 +113,13 @@ asyncio.run(main())
 `VeeamClient` is also an async context manager that logs out on exit:
 
 ```python
-async with await VeeamClient.connect(base_url, username, password) as vb365:
+async with VeeamClient(base_url, username, password) as vb365:
     ...
 ```
 
-If you leave `api_version` unset, the client picks the newest version that both the server and this library speak. Pass `api_version="v7"` to pin one. Instead of `verify_tls=False`, you can trust the server's own certificate with `ca_pem="-----BEGIN CERTIFICATE-----..."`.
+If you leave `api_version` unset, the client picks the newest version that both the server and this library speak. Pass `api_version="v7"` to pin one. `verify_ssl` takes `True`, `False`, a CA bundle path or an `ssl.SSLContext`, as in 0.x; `ca_pem="-----BEGIN CERTIFICATE-----..."` trusts a certificate given as text.
 
-On v7 and later the client asks for a token without the antiforgery check (`disable_antiforgery_token=true`), so there is no extra setting for it as there was in 0.x.
+On v7 and later the client asks for a token without the antiforgery check (`disable_antiforgery_token=true`), so the 0.x `disable_antiforgery_token` argument is still accepted but has no effect.
 
 #### Timeouts
 Every request times out after 30 seconds by default. Pass `timeout=` in seconds to change it.
@@ -128,13 +131,13 @@ The REST API has no endpoint that reports its supported versions. `detect_api_ve
 ```python
 from veeam_365 import detect_api_version, detect_rest_api
 
-api_version = await detect_api_version("https://vb365.example.com:4443", verify_tls=False)
+api_version = await detect_api_version("https://vb365.example.com:4443", verify_ssl=False)
 ```
 
 If you don't know the port either, `detect_rest_api` finds both at once. VB365 serves the REST API on 4443 by default; pass `ports=` if yours was changed:
 
 ```python
-endpoint = await detect_rest_api("vb365.example.com", verify_tls=False)
+endpoint = await detect_rest_api("vb365.example.com", verify_ssl=False)
 if endpoint:
     print(endpoint.port, endpoint.api_version)  # e.g. 4443 v8
     base_url = f"https://vb365.example.com{endpoint.base_url_suffix}"
@@ -152,27 +155,23 @@ supports("v8", "job_session_get", "status")  # True
 ```
 
 #### Call an API endpoint
-Every operation is a method named after its operation ID in snake_case. Path parameters can be positional, and everything else is a keyword argument. Results are plain JSON (`dict` or `list`), exactly as the server sends them.
-
-```python
-orgs = await vb365.organization_get_all()
-job = await vb365.job_get_by_id("6f2c7b1e-...")
-await vb365.job_start_action("6f2c7b1e-...", body={"full": False})
-```
-
-Generated stubs type every method, argument and result. Responses and request bodies are `TypedDict`s from `veeam_365.models`, and enums are string `Literal`s. A type checker such as [ty](https://github.com/astral-sh/ty) or pyright then catches a misspelt key, a wrong enum value or a bad body before the call is made. At runtime they are still plain dicts, so the typing costs nothing:
+Every operation is a method named after its operation ID in snake_case. Path parameters can be positional, and everything else is a keyword argument. Results are Pydantic models from `veeam_365.models`, with the same class, field and enum names as 0.x:
 
 ```python
 from veeam_365 import models
 
-jobs: list[models.RESTJob] = await vb365.job_get_all()
-options = models.RESTStartJobOptions(full=False)  # a plain dict at runtime
+job = await vb365.job_get_by_id("6f2c7b1e-...")  # models.RESTJob
+print(job.name, job.backup_type, job.last_run)  # snake_case fields; UUIDs, datetimes and enums are parsed
+await vb365.job_start_action(job.id, body=models.RESTStartJobOptions(full=False))
+await vb365.job_start_action(job.id, body={"full": False})  # dicts work too
 ```
 
-Keys keep the server's camelCase (`job["lastRun"]`), and dates, UUIDs and enums stay strings, exactly as they arrive. You can also call any operation by name: `await vb365.call("Job_Get", {"limit": 50})`.
+Models accept and keep fields the spec doesn't list (`job.additional_properties`, `job["newField"]`), and enums accept values the spec doesn't list yet, so a newer server doesn't break parsing. If the server sends a value that contradicts the spec (a string where the spec says a number, say), that value is dropped to `None` with a warning instead of failing the whole call. `to_dict()` and `from_dict()` convert to and from the server's camelCase JSON. To skip the models, `call_raw("job_get_by_id", {"jobId": ...})` and `call_all_raw(...)` return plain JSON.
+
+Code written for 0.x keeps working: `from veeam_365.v8.models import RESTJob`, `from veeam_365.v8.api.job import job_get` with `await vb365.call(job_get.asyncio, ...)`, `vb365.api("job")`, and the `VeeamAuthenticationError`/`VeeamSessionError` names all resolve to the new classes. The one difference: a failed call raises (see Errors below) instead of returning an `Error` model.
 
 #### Pagination
-List operations take `limit` and `offset` and return one page (`{"offset", "limit", "results"}`). Every paginated operation has an `_all` twin that follows the pages for you and returns the combined `results`:
+List operations take `limit` and `offset` and return one page (`models.PageOf...`, with `offset`, `limit` and `results`). Every paginated operation has an `_all` twin that follows the pages for you and returns the combined `results`:
 
 ```python
 page = await vb365.job_get(limit=50, offset=0)
@@ -210,14 +209,28 @@ if err != nil {
 }
 defer c.Logout(ctx)
 
-var job struct{ ID, Name string }
-err = c.CallInto(ctx, vb365.OpJob_GetById, vb365.Params{"jobId": id}, nil, &job)
+// One typed method per operation, named after its operationId, returning structs from vb365/models.
+job, err := c.Job_GetById(ctx, id) // *models.RESTJob
+fmt.Println(*job.Name, *job.BackupType)
 
-jobs, err := c.CallAll(ctx, vb365.OpJob_Get, nil)
+// Optional query parameters go in a <Name>Params struct.
+limit := int64(50)
+page, err := c.Job_Get(ctx, &vb365.Job_GetParams{Limit: &limit}) // *models.PageOfRESTJob
+
+// <Name>All follows the pagination for you and returns every item.
+jobs, err := c.Job_GetAll(ctx, nil) // []models.RESTJob
+
+// Request bodies are model structs too.
+full := false
+_, err = c.Job_StartAction(ctx, id, &models.RESTStartJobOptions{Full: &full})
 
 // Find the port and API version without credentials (nil ports means 4443).
 endpoint, err := vb365.DetectRESTAPI(ctx, "vb365.example.com", nil, vb365.ProbeOptions{InsecureSkipVerify: true})
 ```
+
+Each method's doc comment names the HTTP route and the first API version that has it; calling it against an older server returns a `not_in_version` error.
+
+Fields are pointers, so a field the server left out is `nil`. Date-time fields are `models.Time`, which embeds `time.Time`, reads timestamps with or without a zone, and keeps text it can't parse in `Raw`. When a server sends a value of the wrong type for a field, the call still succeeds: that field is left zero and `Config.OnSpecMismatch` is called, or a warning is logged with `log/slog` if it's nil. The untyped `Call`, `CallInto` and `CallAll` (`json.RawMessage`) take the same operations.
 
 Errors are `*vb365.Error` values. Each has a `Kind`: `api`, `auth`, `session`, `not_in_version`, `unsupported`, `transport` or `argument`. API errors also carry `Status` and `Code`.
 
