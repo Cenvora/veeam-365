@@ -172,6 +172,14 @@ fn known_versions() -> Vec<String> {
         .collect()
 }
 
+/// Whether `api_version` has `operation` and, if given, its `parameter`
+/// (`"body"` for the request body). See `core::supports`.
+#[pyfunction]
+#[pyo3(signature = (api_version, operation, parameter=None))]
+fn supports(api_version: &str, operation: &str, parameter: Option<&str>) -> bool {
+    core::supports(api_version, operation, parameter)
+}
+
 /// The operation table, for dynamic dispatch: one dict per operation.
 #[pyfunction]
 fn operations(py: Python<'_>) -> PyResult<Bound<'_, PyList>> {
@@ -182,8 +190,6 @@ fn operations(py: Python<'_>) -> PyResult<Bound<'_, PyList>> {
         d.set_item("snake", op.snake)?;
         d.set_item("method", op.method)?;
         d.set_item("path", op.path)?;
-        d.set_item("since", op.since.to_string())?;
-        d.set_item("until", op.until.to_string())?;
         d.set_item("paginated", op.is_paginated())?;
         // The order the generated stub takes positional arguments in.
         let mut positional: Vec<&str> = op
@@ -198,17 +204,7 @@ fn operations(py: Python<'_>) -> PyResult<Bound<'_, PyList>> {
         d.set_item("positional", positional)?;
         let names: Vec<&str> = op.params.iter().map(|p| p.snake).collect();
         d.set_item("params", names)?;
-        // Parameters come and go between versions: name -> (first, last) version.
-        let versions = PyDict::new(py);
-        for p in op.params {
-            versions.set_item(p.snake, (p.since.to_string(), p.until.to_string()))?;
-        }
-        d.set_item("param_versions", versions)?;
         d.set_item("body", !matches!(op.body, core::BodyKind::None))?;
-        d.set_item(
-            "body_versions",
-            (op.body_since.to_string(), op.body_until.to_string()),
-        )?;
         list.append(d)?;
     }
     Ok(list)
@@ -269,6 +265,7 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Client>()?;
     m.add_function(wrap_pyfunction!(known_versions, m)?)?;
     m.add_function(wrap_pyfunction!(operations, m)?)?;
+    m.add_function(wrap_pyfunction!(supports, m)?)?;
     m.add_function(wrap_pyfunction!(detect_api_version, m)?)?;
     m.add_function(wrap_pyfunction!(detect_rest_api, m)?)?;
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
