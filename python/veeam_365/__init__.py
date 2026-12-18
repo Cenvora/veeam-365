@@ -56,6 +56,14 @@ def _version_key(version: str) -> int:
     return int(version.removeprefix("v"))
 
 
+def _within(key: int, first: str, last: str) -> bool:
+    """Whether ``key`` falls in ``first..last``; a span that reaches the newest known
+    version stays open, so a newer server keeps it (the core's rule)."""
+    if key < _version_key(first):
+        return False
+    return key <= _version_key(last) or _version_key(last) == _version_key(KNOWN_VERSIONS[-1])
+
+
 def supports(api_version: str, operation: str, parameter: str | None = None) -> bool:
     """Whether ``api_version`` has ``operation`` and, if given, its ``parameter``.
 
@@ -67,15 +75,15 @@ def supports(api_version: str, operation: str, parameter: str | None = None) -> 
     if op is None:
         return False
     key = _version_key(api_version)
-    if not _version_key(op["since"]) <= key <= _version_key(op["until"]):
+    if not _within(key, op["since"], op["until"]):
         return False
     if parameter is None:
         return True
     if parameter == "body":
         first, last = op["body_versions"]
-        return op["body"] and _version_key(first) <= key <= _version_key(last)
+        return op["body"] and _within(key, first, last)
     span = op["param_versions"].get(parameter.removesuffix("_"))
-    return span is not None and _version_key(span[0]) <= key <= _version_key(span[1])
+    return span is not None and _within(key, span[0], span[1])
 
 
 if TYPE_CHECKING:

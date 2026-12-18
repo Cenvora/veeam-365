@@ -95,6 +95,12 @@ def test_supports_tracks_operation_and_parameter_versions():
     assert not veeam_365.supports("v6", "health_get")
 
 
+def test_supports_keeps_newest_operations_on_newer_servers():
+    assert veeam_365.supports("v9", "job_get", "limit")
+    assert veeam_365.supports("v9", "job_remove_selected_items", "body")
+    assert not veeam_365.supports("v9", "copy_job_start", "body")
+
+
 def test_supports_tracks_which_versions_take_a_body():
     assert veeam_365.supports("v6", "copy_job_start", "body")
     assert not veeam_365.supports("v8", "copy_job_start", "body")
