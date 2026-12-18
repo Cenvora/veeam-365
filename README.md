@@ -16,15 +16,15 @@ One Rust core with Python and Go wrappers for the Veeam Backup for Microsoft 365
 This project is an independent, open source client for the Veeam Backup for Microsoft 365 <a href="https://helpcenter.veeam.com/references/vbo365/8/rest/tag/SectionAbout">REST API</a>. It is not affiliated with, endorsed by, or sponsored by Veeam Software.
 <!-- Summary -->
 
-> **1.1.** This repository replaces [veeam-365-python](https://github.com/Cenvora/veeam-365-python) and the separate Go SDK. The PyPI package keeps the name `veeam-365`, and 1.1 keeps the 0.x models and imports. Release 1.0.0 and its betas, which returned plain dicts, are withdrawn. [DESIGN.md](DESIGN.md) explains the design and lists what changed from 0.x.
+> **1.1.** This repository replaces [veeam-365-python](https://github.com/Cenvora/veeam-365-python) and the separate Go SDK. The PyPI package keeps the name `veeam-365`, and 1.1 keeps the 0.x models and imports. [DESIGN.md](DESIGN.md) explains the design and lists what changed from 0.x.
 
 ## Why one core
 
 The HTTP client, login, token refresh, version negotiation and pagination are written once, in Rust. Each language wrapper is a thin layer over that core, so a new Veeam release means one change in one repository instead of one per language.
 
-| | veeam-365 0.5 (Python) | veeam-365 1.0 |
+| | veeam-365 0.5 (Python) | veeam-365 1.1 |
 | --- | --- | --- |
-| Wheel | 4.2 MB, about 3,800 files | about 1.6 MB, 14 files |
+| Wheel | 4.2 MB, about 3,800 files | about 1.7 MB, 30 files |
 | API versions | one generated package per version | one operation table for all versions |
 | Languages | Python | Python, Go, Rust |
 
@@ -34,7 +34,7 @@ The HTTP client, login, token refresh, version negotiation and pagination are wr
 | Go ≥1.25 | `github.com/Cenvora/veeam-365/go/vb365` | C ABI library loaded with purego (no cgo) |
 | Rust | `veeam-365-core` crate | native |
 
-[benchmarks/](benchmarks/README.md) compares 0.5.2 and 1.0 on startup, memory, latency and CPU.
+[benchmarks/](benchmarks/README.md) compares 0.5.2 and 1.1 on startup, memory, latency and CPU.
 
 ## Supported Versions
 

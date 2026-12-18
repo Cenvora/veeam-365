@@ -62,6 +62,5 @@ go/vb365                      Client over purego; operations.go (generated Op* c
 - `VeeamClient(host, username, password, api_version, verify_ssl, disable_antiforgery_token, timeout)` and `await client.connect()` work as before. `disable_antiforgery_token` is accepted but the core always disables the check.
 - Errors are raised (`ApiError`, `AuthError`, ...) instead of being returned as an `Error` model. `VeeamError`, `VeeamAuthenticationError` and `VeeamSessionError` are aliases for them.
 - Every operation is also a method in snake_case (`await vb365.job_get(limit=50)`), which is the recommended style for new code.
-- 1.0.0 and its betas returned plain dicts. They are yanked on PyPI; pin `veeam-365>=1.1,<2`.
 
 The language-specific repos keep their `-python` and `-go` names and are archived. The PyPI package keeps the name `veeam-365`.

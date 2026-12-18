@@ -116,7 +116,7 @@ rows = [
     ("CPU per call (ms)", med("old", "full", "cpu_ms_per_call"), med("new", "full", "cpu_ms_per_call"), "{:.2f}"),
 ]
 print(f"Median of {RUNS} fresh-process runs each; old dependency closure = {old_dists} distributions.\n")
-print("| Metric | veeam-365 0.5.2 | veeam-365 1.0 (Rust core) | Change |")
+print("| Metric | veeam-365 0.5.2 | veeam-365 1.1 (Rust core) | Change |")
 print("|---|---:|---:|---:|")
 higher_better = ("calls/s",)
 for name, o, n, fmt in rows:
