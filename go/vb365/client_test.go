@@ -193,3 +193,63 @@ func TestSupports(t *testing.T) {
 		}
 	}
 }
+
+func TestRedirectsRefusedByDefault(t *testing.T) {
+	var hits atomic.Int32
+	target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits.Add(1)
+		_, _ = w.Write([]byte(`{"id":"j0"}`))
+	}))
+	defer target.Close()
+	front := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodPost {
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(`{"access_token":"t1","refresh_token":"r1","expires_in":3600}`))
+			return
+		}
+		http.Redirect(w, r, target.URL+"/internal", http.StatusFound)
+	}))
+	defer front.Close()
+	c, err := vb365.Connect(context.Background(), vb365.Config{BaseURL: front.URL, Username: "svc", Password: "pw", APIVersion: "v8"})
+	if err != nil {
+		t.Fatalf("connect: %v", err)
+	}
+	_, err = c.Call(context.Background(), vb365.OpJob_GetById, vb365.Params{"jobId": "j0"}, nil)
+	var e *vb365.Error
+	if !errors.As(err, &e) || e.Status != http.StatusFound {
+		t.Fatalf("want the 302 reported as an error, got %#v", err)
+	}
+	if hits.Load() != 0 {
+		t.Fatalf("redirect target was requested %d times", hits.Load())
+	}
+}
+
+func TestMaxResponseBytes(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if r.Method == http.MethodPost {
+			_, _ = w.Write([]byte(`{"access_token":"t1","refresh_token":"r1","expires_in":3600}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"id":"j0","pad":"` + strings.Repeat("x", 4096) + `"}`))
+	}))
+	defer srv.Close()
+	call := func(max int64) error {
+		c, err := vb365.Connect(context.Background(), vb365.Config{BaseURL: srv.URL, Username: "svc", Password: "pw", APIVersion: "v8", MaxResponseBytes: max})
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, err = c.Call(context.Background(), vb365.OpJob_GetById, vb365.Params{"jobId": "j0"}, nil)
+		return err
+	}
+	var e *vb365.Error
+	if err := call(1024); !errors.As(err, &e) || !strings.Contains(e.Message, "limit") {
+		t.Fatalf("over the cap: %#v", err)
+	}
+	if err := call(0); err != nil {
+		t.Fatalf("default cap should allow 4 KiB: %v", err)
+	}
+	if err := call(-1); err != nil {
+		t.Fatalf("negative means unlimited: %v", err)
+	}
+}

@@ -24,6 +24,8 @@ fn cfg(uri: &str, timeout_secs: f64) -> Config {
         verify_tls: false,
         ca_pem: None,
         timeout_secs,
+        follow_redirects: false,
+        max_response_bytes: veeam_365_core::DEFAULT_MAX_RESPONSE_BYTES,
     }
 }
 
@@ -481,4 +483,77 @@ async fn detect_rest_api_returns_none_when_no_port_answers() {
         .await
         .unwrap();
     assert_eq!(found, None);
+}
+
+/// `GET /v8/Jobs/j1` answers 302 to `target`, after a normal login.
+async fn mount_redirect(front: &MockServer, target: &MockServer) {
+    mount_first_login(front).await;
+    Mock::given(method("GET"))
+        .and(path("/v8/Jobs/j1"))
+        .respond_with(
+            ResponseTemplate::new(302)
+                .insert_header("location", format!("{}/internal", target.uri())),
+        )
+        .mount(front)
+        .await;
+}
+
+/// Redirects are refused by default: the target must never see a request.
+#[tokio::test]
+async fn redirects_are_not_followed_by_default() {
+    let target = MockServer::start().await;
+    Mock::given(method("GET"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({ "id": "j1" })))
+        .expect(0)
+        .mount(&target)
+        .await;
+    let front = MockServer::start().await;
+    mount_redirect(&front, &target).await;
+    let client = Client::connect(cfg(&front.uri(), 5.0)).await.unwrap();
+    let err = client
+        .call("Job_GetById", &job("j1"), None)
+        .await
+        .unwrap_err();
+    assert!(matches!(err, Error::Api { status: 302, .. }), "got {err:?}");
+}
+
+/// A response over the limit fails fast instead of being buffered.
+#[tokio::test]
+async fn oversized_responses_are_refused() {
+    let server = MockServer::start().await;
+    mount_first_login(&server).await;
+    Mock::given(method("GET"))
+        .and(path("/v8/Jobs/j1"))
+        .respond_with(ResponseTemplate::new(200).set_body_string("x".repeat(4096)))
+        .mount(&server)
+        .await;
+    let config = Config {
+        max_response_bytes: 1024,
+        ..cfg(&server.uri(), 5.0)
+    };
+    let client = Client::connect(config).await.unwrap();
+    let err = client
+        .call("Job_GetById", &job("j1"), None)
+        .await
+        .unwrap_err();
+    assert!(matches!(err, Error::TooLarge(1024)), "got {err:?}");
+}
+
+/// Zero lifts the limit.
+#[tokio::test]
+async fn zero_max_response_bytes_means_no_limit() {
+    let server = MockServer::start().await;
+    mount_first_login(&server).await;
+    let big = json!({ "id": "j1", "pad": "x".repeat(4096) });
+    Mock::given(method("GET"))
+        .and(path("/v8/Jobs/j1"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(big))
+        .mount(&server)
+        .await;
+    let config = Config {
+        max_response_bytes: 0,
+        ..cfg(&server.uri(), 5.0)
+    };
+    let client = Client::connect(config).await.unwrap();
+    client.call("Job_GetById", &job("j1"), None).await.unwrap();
 }
