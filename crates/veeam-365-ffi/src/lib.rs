@@ -51,7 +51,7 @@ fn error_json(err: &Error) -> Value {
         | Error::UnknownOperation(_)
         | Error::UnknownParam { .. }
         | Error::MissingArgument { .. } => "argument",
-        Error::Transport(_) | Error::VersionDetection(_) => "transport",
+        Error::Transport(_) | Error::TooLarge(_) | Error::VersionDetection(_) => "transport",
         _ => "other",
     };
     let mut e = json!({ "kind": kind, "message": err.to_string() });
@@ -191,7 +191,7 @@ pub unsafe extern "C" fn vb365_supports(
 
 /// Logs in. `config_json` holds the core `Config` fields (`base_url`,
 /// `username`, `password`, optional `api_version`, `verify_tls`, `ca_pem`,
-/// `timeout_secs`). Returns `{"ok": {"handle": N, "api_version": "..."}}`.
+/// `timeout_secs`, `follow_redirects`, `max_response_bytes`). Returns `{"ok": {"handle": N, "api_version": "..."}}`.
 ///
 /// # Safety
 /// `config_json` must be a valid NUL-terminated string.

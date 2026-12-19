@@ -117,7 +117,7 @@ async with VeeamClient(base_url, username, password) as vb365:
     ...
 ```
 
-If you leave `api_version` unset, the client picks the newest version that both the server and this library speak. Pass `api_version="v7"` to pin one. `verify_ssl` takes `True`, `False`, a CA bundle path or an `ssl.SSLContext`, as in 0.x; `ca_pem="-----BEGIN CERTIFICATE-----..."` trusts a certificate given as text.
+If you leave `api_version` unset, the client picks the newest version that both the server and this library speak. Pass `api_version="v7"` to pin one. `verify_ssl` takes `True`, `False`, a CA bundle path or an `ssl.SSLContext`, as in 0.x; `ca_pem="-----BEGIN CERTIFICATE-----..."` trusts a certificate given as text. Redirects are refused by default (`follow_redirects=True` allows them for a server you trust), and each response body is capped at 16 MiB (`max_response_bytes=0` lifts the cap). The Go client has the same two settings, `FollowRedirects` and `MaxResponseBytes`.
 
 On v7 and later the client asks for a token without the antiforgery check (`disable_antiforgery_token=true`), so the 0.x `disable_antiforgery_token` argument is still accepted but has no effect.
 
